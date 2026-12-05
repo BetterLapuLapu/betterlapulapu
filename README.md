@@ -272,6 +272,7 @@ This project is licensed under the Creative Commons Zero (CC0) License - see the
 
 - The FY 2027 budget projects code (`src/lib/budget/`, `src/components/budget/`, `src/pages/budget/`) is adapted from the BetterGov.ph [Transparency Portal](https://github.com/bettergovph/transparency-portal) and stays under its MIT License; keep the notice in [`src/lib/budget/LICENSE`](src/lib/budget/LICENSE) with it.
 - The budget data that section shows comes from the [BetterGov.ph Budget API](https://budget.bettergov.ph/docs) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), which requires attribution; the pages credit it.
+- The COA audit opinions, findings and audited financial statements under Reports and Statistics are loaded live from the [BetterGov.ph audits API](https://audits.bettergov.ph/api/v1/openapi.json) (MIT License), which extracts them from the Commission on Audit's Annual Financial Reports on Local Governments; the page credits it and cites the COA volume and page.
 
 **CC0 License Benefits:**
 
@@ -289,6 +290,7 @@ This project is licensed under the Creative Commons Zero (CC0) License - see the
 - Content management with [YAML](https://yaml.org/)
 - Internationalization with [i18next](https://www.i18next.com/)
 - FY 2027 budget projects section (`/government/budget-projects`) adapted from the BetterGov.ph [Transparency Portal](https://github.com/bettergovph/transparency-portal) (MIT License, © 2026 BetterGov.ph; notice in [`src/lib/budget/LICENSE`](src/lib/budget/LICENSE)), with data from the [BetterGov.ph Budget API](https://budget.bettergov.ph/docs)
+- COA audit data from the BetterGov.ph [audits explorer](https://audits.bettergov.ph) API
 
 ---
 

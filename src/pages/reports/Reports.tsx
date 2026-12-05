@@ -19,6 +19,12 @@ import {
   REPORT_SECTIONS,
   sectionBySlug,
 } from '../../components/reports/sections';
+import AuditsSection from '../../components/reports/sections/AuditsSection';
+import {
+  auditYears,
+  latestOpinionBy,
+  opinionTone,
+} from '../../components/reports/audits';
 import BudgetSection from '../../components/reports/sections/BudgetSection';
 import DebtSection from '../../components/reports/sections/DebtSection';
 import DocumentsSection from '../../components/reports/sections/DocumentsSection';
@@ -33,6 +39,7 @@ import {
   sreTotal,
   sum,
 } from '../../components/reports/selectors';
+import { useAuditData, type AuditData } from '../../hooks/useAuditData';
 import { useFdpData, type FdpDatasets } from '../../hooks/useFdpData';
 import {
   formatNumber,
@@ -62,7 +69,15 @@ function availableYears(data: FdpDatasets) {
   return [...years].sort((a, b) => b - a);
 }
 
-function Overview({ data, year }: { data: FdpDatasets; year: number }) {
+function Overview({
+  data,
+  audits,
+  year,
+}: {
+  data: FdpDatasets;
+  audits: AuditData | null;
+  year: number;
+}) {
   const sre = latestForYear(data.finances, year);
   const income = sreTotal(sre, 'totalCurrentOperatingIncome');
   const expenditure = sreTotal(sre, 'totalCurrentOperatingExpenditures');
@@ -72,6 +87,7 @@ function Overview({ data, year }: { data: FdpDatasets; year: number }) {
   const bids = data.procurement.filter(r => r.year === year);
   const debt = latestForYear(data.debt, year);
   const proposal = data.proposals.find(p => p.year === year);
+  const opinion = audits ? latestOpinionBy(audits.lgu, year) : undefined;
   const periodNote = (e?: { year: number; quarter: number | null }) =>
     e
       ? partialLabel(e) || `As of ${formatPeriod(e.year, e.quarter)}`
@@ -92,7 +108,7 @@ function Overview({ data, year }: { data: FdpDatasets; year: number }) {
           </p>
         </NotificationBanner>
       )}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard
           label="Current operating income"
           value={formatPeso(income, { compact: true })}
@@ -137,11 +153,39 @@ function Overview({ data, year }: { data: FdpDatasets; year: number }) {
           tone="accent"
         />
         <StatCard
-          label="Outstanding debt"
+          label="Outstanding loans"
           value={formatPeso(debt?.totalOutstanding, { compact: true })}
-          subtext={periodNote(debt)}
+          subtext={
+            debt
+              ? `${periodNote(debt)}. Borrowings only, from the Statement of Indebtedness`
+              : periodNote(debt)
+          }
           tone="neutral"
           title={formatPeso(debt?.totalOutstanding)}
+        />
+        <StatCard
+          label="COA audit opinion"
+          value={opinion?.opinion ?? '—'}
+          subtext={
+            opinion
+              ? `On the City’s ${opinion.fy} financial statements`
+              : audits
+                ? `No COA opinion on record up to ${year}`
+                : 'Audit data could not be loaded'
+          }
+          tone={opinionTone(opinion?.opinion)}
+        />
+        <StatCard
+          label="COA audit findings"
+          value={
+            opinion?.findings.length ? String(opinion.findings.length) : '—'
+          }
+          subtext={
+            opinion?.findings.length
+              ? `Matters behind the ${opinion.fy} opinion`
+              : 'No itemised findings for this year'
+          }
+          tone="neutral"
         />
       </div>
 
@@ -189,19 +233,27 @@ export default function Reports() {
   const { section: slug } = useParams();
   const section = sectionBySlug(slug);
   const { data, loading, error } = useFdpData();
+  const audits = useAuditData();
   const [yearParam, setYear] = useQueryState('year', parseAsInteger);
+  const isAudits = section?.slug === 'audits';
 
-  const years = useMemo(() => (data ? availableYears(data) : []), [data]);
+  // The audits section has its own years (COA statements go back to 2002)
+  const years = useMemo(() => {
+    if (isAudits) return audits.data ? auditYears(audits.data.lgu) : [];
+    return data ? availableYears(data) : [];
+  }, [isAudits, audits.data, data]);
   const defaultYear =
-    (data && [...data.finances].sort((a, b) => b.year - a.year)[0]?.year) ??
-    years[0] ??
+    (!isAudits &&
+      data &&
+      [...data.finances].sort((a, b) => b.year - a.year)[0]?.year) ||
+    years[0] ||
     new Date().getFullYear();
   const year = yearParam && years.includes(yearParam) ? yearParam : defaultYear;
 
   const title = section ? section.title : 'Reports and Statistics';
   const description = section
     ? section.description
-    : `Budgets, income, spending, procurement and personnel of ${governmentName}, from the reports posted under the Full Disclosure Policy.`;
+    : `Budgets, income, spending, procurement and personnel of ${governmentName}, from the reports posted under the Full Disclosure Policy, and the Commission on Audit’s findings on its books.`;
   const showYear = section?.slug !== 'documents';
 
   if (slug && !section) {
@@ -221,7 +273,7 @@ export default function Reports() {
       <SEO
         title={title}
         description={description}
-        keywords="full disclosure policy, budget, receipts and expenditures, procurement, bid results, transparency, Lapu-Lapu City"
+        keywords="full disclosure policy, COA audit, audit opinion, budget, receipts and expenditures, procurement, bid results, transparency, Lapu-Lapu City"
       />
       <div>
         <div className="width-container">
@@ -278,12 +330,20 @@ export default function Reports() {
         </div>
 
         <div className="width-container space-y-8 pt-[30px] pb-[30px] tablet:pb-[60px]">
-          {loading && (
+          {isAudits && (
+            <AuditsSection
+              data={audits.data}
+              loading={audits.loading}
+              error={audits.error}
+              year={year}
+            />
+          )}
+          {!isAudits && loading && (
             <div className="flex min-h-64 items-center justify-center">
               <div className="h-10 w-10 animate-spin rounded-full border-b-2 border-primary-600" />
             </div>
           )}
-          {error && (
+          {!isAudits && error && (
             <NotificationBanner title="There is a problem" tone="error">
               <p>
                 The report data could not be loaded ({error}). Please try again
@@ -291,9 +351,11 @@ export default function Reports() {
               </p>
             </NotificationBanner>
           )}
-          {data && (
+          {!isAudits && data && (
             <>
-              {!section && <Overview data={data} year={year} />}
+              {!section && (
+                <Overview data={data} audits={audits.data} year={year} />
+              )}
               {section?.slug === 'finances' && (
                 <FinancesSection entries={data.finances} year={year} />
               )}
