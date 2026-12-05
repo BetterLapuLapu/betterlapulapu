@@ -112,7 +112,8 @@ function collectPages() {
   }
 
   // Dashboards rendered by their own pages (Reports and Statistics, FY 2027
-  // Budget Projects) list their sections as subcategories in government.yaml
+  // Budget Projects) list their sections as subcategories in government.yaml.
+  // A subcategory's own description, if it has one, replaces the dashboard's.
   const { categories = [] } = readYaml(
     path.join(rootDir, 'src/data/government.yaml')
   );
@@ -123,7 +124,7 @@ function collectPages() {
         path: `/government/${slug}/${sub.slug}`,
         title: sub.name,
         caption: dashboard.category,
-        description: dashboard.description,
+        description: sub.description || dashboard.description,
       });
     }
   }
