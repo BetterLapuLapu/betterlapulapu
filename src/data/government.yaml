@@ -39,6 +39,7 @@ categories:
         slug: 'debt'
       - name: 'COA Audits'
         slug: 'audits'
+        description: 'The Commission on Audit’s opinion on the City’s books each year, the findings behind it, and the audited financial statements since 2002.'
       - name: 'Source Documents'
         slug: 'documents'
   - category: 'FY 2027 Budget Projects'
