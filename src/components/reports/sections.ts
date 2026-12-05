@@ -1,5 +1,6 @@
 import {
   Banknote,
+  ClipboardCheck,
   FileStack,
   Gavel,
   Landmark,
@@ -67,6 +68,14 @@ export const REPORT_SECTIONS: ReportSectionInfo[] = [
     description:
       'Outstanding loans and payments from the Statement of Indebtedness, Payments and Balances.',
     icon: Wallet,
+  },
+  {
+    slug: 'audits',
+    title: 'COA Audits',
+    short: 'Audits',
+    description:
+      'The Commission on Audit’s opinion on the City’s books each year, the findings behind it, and the audited financial statements since 2002.',
+    icon: ClipboardCheck,
   },
   {
     slug: 'documents',

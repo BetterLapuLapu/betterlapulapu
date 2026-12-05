@@ -20,8 +20,8 @@ categories:
 
   - slug: 'reports-and-statistics'
     category: 'Mga Report ug Estadistika'
-    description: 'Susiha ang budget sa Siyudad, kita ug gasto, procurement, paggamit sa pondo, ug mga empleyado gikan sa mga report sa Full Disclosure Policy.'
-    summary: 'Budget, gasto, procurement ug mga empleyado.'
+    description: 'Susiha ang budget sa Siyudad, kita ug gasto, procurement, paggamit sa pondo, ug mga empleyado gikan sa mga report sa Full Disclosure Policy, ug ang resulta sa audit sa COA.'
+    summary: 'Budget, gasto, procurement, mga empleyado ug audit.'
     subcategories:
       - slug: 'finances'
         name: 'Kita ug Gasto'
@@ -35,6 +35,8 @@ categories:
         name: 'Mga Empleyado'
       - slug: 'debt'
         name: 'Utang'
+      - slug: 'audits'
+        name: 'Mga Audit sa COA'
       - slug: 'documents'
         name: 'Gigikanan nga mga Dokumento'
 
