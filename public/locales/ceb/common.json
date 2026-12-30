@@ -7,6 +7,7 @@
     "search": "Pangita",
     "sitemap": "Mapa sa Site",
     "accessibility": "Kasayon sa Paggamit",
+    "privacy": "Privacy policy",
     "language": "Pinulongan",
     "skipToContent": "Laktaw ngadto sa panguna nga sulod",
     "logoAlt": "Logo sa Lapu-Lapu City",
@@ -158,5 +159,40 @@
     ],
     "reportTitle": "I-report ang problema",
     "report": "Kung naay butang niining site nga lisod gamiton, o kinahanglan nimo ang impormasyon sa laing format, sultihi kami. Ilakip ang address sa panid ug unsay sayop. Mahimo kang <issue>mag-abli og issue sa GitHub</issue>."
+  },
+  "privacy": {
+    "seoDescription": "Unsang impormasyon ang makolekta sa BetterLapuLapu kung mobisita ka sa site o sa among Facebook Page, giunsa namo kini paggamit, ug unsaon pagpangayo nga papason kini.",
+    "updated": "Kataposang gi-update: Disyembre 30, 2026",
+    "intro": "Ang BetterLapuLapu usa ka community project, dili opisyal nga website sa city government. Mabasa nimo ang tanan dinhi bisan walay account, ug wala mi mangayo sa imong ngalan, ID o contact details.",
+    "collectTitle": "Unsay among makolekta",
+    "collect": [
+      "<strong>Mga bisita sa site.</strong> Naggamit mi og Google Analytics aron maihap ang mga bisita. Naggamit kini og cookies ug nagrekord sa mga panid nga imong giablihan, sa site nga imong gigikanan, sa klase sa imong device ug browser, ug sa banabana nga lokasyon nimo. Apil sa address sa panid ang mga pulong nga imong gi-type sa among search box, busa ayaw pag-search og personal nga detalye.",
+      "<strong>Imong pinulongan.</strong> Ang imong pagpili og Cebuano o English gitipigan sa imong browser lang. Dili kini ipadala kanamo.",
+      "<strong>Ang imong ipadala kanamo.</strong> Kung mokontak ka namo, madawat namo ang imong mensahe ug ang contact details nga imong giapil. Makita sa tanan ang mga report sa GitHub, busa ayaw pag-apil og personal nga detalye didto."
+    ],
+    "useTitle": "Giunsa namo kini paggamit",
+    "use": "Gigamit namo ang ihap sa mga bisita aron mahibaw-an kung unsang mga giya ang gikinahanglan sa mga tawo ug unsay angay ayohon. Gigamit namo ang mga mensahe aron motubag ug motul-id sa mga sayop. Dili namo ibaligya ang imong impormasyon, wala miy ads, ug dili namo sulayan pagpangita kung kinsa ka.",
+    "servicesTitle": "Ubang serbisyo nga motabang sa pagpadagan sa site",
+    "services": "Aron mapakita ang panid, mokonektar ang imong browser niining mga serbisyo. Sama sa bisan unsang website, makita nila ang imong internet (IP) address ug klase sa browser:",
+    "serviceList": [
+      "Vercel, nga nag-host sa site",
+      "Google, para sa Analytics ug sa usa sa among mga font. Tan-awa <google>kung giunsa paggamit sa Google ang impormasyon gikan sa mga site nga naggamit sa ilang serbisyo</google>",
+      "BetterGov.ph, nga naghatag sa datos sa among mga panid sa budget ug audit"
+    ],
+    "facebookTitle": "Among Facebook Page ug app",
+    "facebook": "Naggamit mi og Facebook app nga ginganlan og BetterLapuLapu aron mag-post ug mag-comment sa among kaugalingong Page. Basahon niini ang ngalan ug ang bag-ong mga post sa among Page aron walay ma-post og kaduha. Dili ka niini palog-inon, ug dili kini mokolekta og impormasyon bahin sa mga tawo nga nag-follow, nag-like o nag-comment sa Page.",
+    "facebookMessages": "Kung mo-comment ka o mopadala og mensahe sa among Page, makita namo kini, uban sa imong public profile. Ang Facebook ang nagdumala niana nga impormasyon ubos sa ilang kaugalingong privacy policy.",
+    "choicesTitle": "Imong mga kapilian ug pagpapas sa imong impormasyon",
+    "choices": [
+      "Papasa o babagi ang cookies sa imong browser. Mogana gihapon ang site bisan wala kini.",
+      "I-install ang <optout>opt-out add-on sa Google</optout> aron mapahunong ang Google Analytics sa tanang site.",
+      "Pangayoa nga ipakita, tul-iron o papason namo ang impormasyon nga naa kanamo bahin nimo, sama sa mensahe nga imong gipadala. Basin mangayo mi og detalye aron makit-an kini.",
+      "Papasa ang imong kaugalingong comment sa among Facebook Page bisan kanus-a, o hangyoa mi nga tangtangon kini."
+    ],
+    "rights": "Apil kini sa imong mga katungod ubos sa Data Privacy Act of 2012 (Republic Act No. 10173). Kung dili ka matagbaw sa among tubag, mahimo nimong kontakon ang <npc>National Privacy Commission</npc>.",
+    "contactTitle": "Kontaka kami",
+    "contact": "Para sa mga pangutana bahin sa privacy o aron ipapapas ang imong impormasyon, pag-email sa <email>{{email}}</email>. Magamit pud nimo kini aron mag-report og problema niining site. Dili mi makatabang sa mga serbisyo sa siyudad: para niana, kontaka ang opisina nga ginganlan sa giya.",
+    "changesTitle": "Mga kausaban niini nga panid",
+    "changes": "Kung usbon namo ang among pagdumala sa impormasyon, among i-update kini nga panid ug ang petsa sa ibabaw."
   }
 }

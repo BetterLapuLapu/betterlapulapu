@@ -19,6 +19,8 @@
     "llm:build": "node scripts/build-llm-files.js",
     "og:build": "node scripts/build-og.js",
     "social": "node scripts/build-social.js",
+    "social:today": "node scripts/social-queue.js",
+    "social:check": "node scripts/social-queue.js --all",
     "i18n:check": "node scripts/check-locales.js",
     "fdp:build": "node scripts/fdp/build-fdp-data.js",
     "fdp:validate": "node scripts/fdp/validate.js"
@@ -34,6 +36,13 @@
   },
   "dependencies": {
     "@bettergov/kapwa": "^1.2.4",
+    "@fontsource/anton": "^5.3.1",
+    "@fontsource/archivo": "^5.3.1",
+    "@fontsource/archivo-black": "^5.3.1",
+    "@fontsource/bricolage-grotesque": "^5.3.2",
+    "@fontsource/courier-prime": "^5.3.1",
+    "@fontsource/patrick-hand": "^5.3.1",
+    "@fontsource/yellowtail": "^5.3.1",
     "@tailwindcss/typography": "^0.5.18",
     "@types/js-yaml": "^4.0.9",
     "clsx": "^2.1.1",

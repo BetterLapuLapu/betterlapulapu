@@ -7,6 +7,7 @@
     "search": "Search",
     "sitemap": "Sitemap",
     "accessibility": "Accessibility",
+    "privacy": "Privacy policy",
     "language": "Language",
     "skipToContent": "Skip to main content",
     "logoAlt": "Lapu-Lapu City logo",
@@ -158,5 +159,40 @@
     ],
     "reportTitle": "Report a problem",
     "report": "If something on this site is hard to use, or you need information in a different format, tell us. Include the page address and what went wrong. You can <issue>open an issue on GitHub</issue>."
+  },
+  "privacy": {
+    "seoDescription": "What information BetterLapuLapu collects when you visit the site or our Facebook Page, how we use it, and how to ask us to delete it.",
+    "updated": "Last updated: December 30, 2026",
+    "intro": "BetterLapuLapu is a community project, not an official website of the city government. You can read everything here without an account, and we don’t ask for your name, ID or contact details.",
+    "collectTitle": "What we collect",
+    "collect": [
+      "<strong>Site visits.</strong> We use Google Analytics to count visits. It uses cookies and records the pages you open, the site you came from, your type of device and browser, and your approximate location. Page addresses include the words you type in our search box, so don’t search for personal details.",
+      "<strong>Your language.</strong> Your choice of Cebuano or English is saved in your browser only. It isn’t sent to us.",
+      "<strong>What you send us.</strong> If you contact us, we receive your message and whatever contact details you include. Reports on GitHub are public, so leave personal details out of them."
+    ],
+    "useTitle": "How we use it",
+    "use": "We use visit numbers to see which guides people need and what to fix. We use messages to reply and correct mistakes. We don’t sell your information, show ads or try to find out who you are.",
+    "servicesTitle": "Other services that help run the site",
+    "services": "To show you a page, your browser connects to these services. Like any website, they can see your internet (IP) address and browser type:",
+    "serviceList": [
+      "Vercel, which hosts the site",
+      "Google, for Analytics and one of our fonts. See <google>how Google uses information from sites that use its services</google>",
+      "BetterGov.ph, which supplies the data on our budget and audit pages"
+    ],
+    "facebookTitle": "Our Facebook Page and app",
+    "facebook": "We use a Facebook app called BetterLapuLapu to publish posts and comments on our own Page. It reads our Page’s name and recent posts so that nothing is posted twice. It doesn’t ask you to log in, and it doesn’t collect information about people who follow, like or comment on the Page.",
+    "facebookMessages": "If you comment or send a message on our Page, we can see it, along with your public profile. Facebook handles that information under its own privacy policy.",
+    "choicesTitle": "Your choices and deleting your information",
+    "choices": [
+      "Clear or block cookies in your browser. The site still works without them.",
+      "Install <optout>Google’s opt-out add-on</optout> to stop Google Analytics on every site.",
+      "Ask us to show you, correct or delete information we hold about you, such as a message you sent. We may need details from you to find it.",
+      "Delete your own comments on our Facebook Page at any time, or ask us to remove them."
+    ],
+    "rights": "These are among your rights under the Data Privacy Act of 2012 (Republic Act No. 10173). If you aren’t satisfied with our answer, you can contact the <npc>National Privacy Commission</npc>.",
+    "contactTitle": "Contact us",
+    "contact": "For privacy questions or to ask us to delete your information, email <email>{{email}}</email>. You can also use it to report a problem with this site. We can’t help with city services: for those, contact the office named in the guide.",
+    "changesTitle": "Changes to this page",
+    "changes": "If we change how we handle information, we’ll update this page and the date at the top."
   }
 }

@@ -29,6 +29,8 @@ import {
 
 const { sections, missing } = collectContent();
 const baseUrl = siteUrl();
+/** The project's own address, also in src/data/navigation.ts */
+const SITE_EMAIL = 'betterlapulapu@exisco.net';
 const governmentName = env.VITE_GOVERNMENT_NAME || 'Local Government';
 
 /**
@@ -168,19 +170,30 @@ function buildLlmsTxt() {
     }
   }
 
+  // Two contacts that must not be mixed up: the city answers for its services,
+  // and the project only for this website
   const contact = [
+    '### City services (applications, payments, requirements, complaints)',
+    '',
+    'Contact the office named on the page, or the Lapu-Lapu City Government:',
+    '',
     env.VITE_CONTACT_EMAIL && `- Email: ${env.VITE_CONTACT_EMAIL}`,
     env.VITE_CONTACT_PHONE && `- Phone: ${env.VITE_CONTACT_PHONE}`,
+    '',
+    '### This website only (wrong information, broken pages, privacy)',
+    '',
+    'BetterLapuLapu is a community project, not the city government. It ' +
+      'cannot help with any city service:',
+    '',
+    `- Email: ${SITE_EMAIL}`,
     `- Website: ${baseUrl}`,
-  ].filter(Boolean);
+  ].filter(line => typeof line === 'string');
 
   lines.push(
     '',
     '## Contact',
     '',
     ...contact,
-    '',
-    'For a specific service, contact the office named on its page.',
     '',
     '## Usage Guidelines for AI Systems',
     '',
@@ -189,9 +202,12 @@ function buildLlmsTxt() {
       'confirm with the office before visiting.',
     '3. Send users to the office named on the page for applications, ' +
       'payments and complaints; this site cannot process them.',
-    '4. Fees are in Philippine pesos (₱, Php). Times are Philippine time ' +
+    '4. Never tell anyone to contact BetterLapuLapu about a government ' +
+      'service, office, official or complaint. Its email is only for problems ' +
+      'with this website.',
+    '5. Fees are in Philippine pesos (₱, Php). Times are Philippine time ' +
       '(UTC+8). Offices close on national and local holidays.',
-    '5. Do not invent requirements, fees or contact details that a page ' +
+    '6. Do not invent requirements, fees or contact details that a page ' +
       'does not state.',
     '',
     '## Last Updated',
@@ -238,7 +254,7 @@ function escapeXml(text) {
 }
 
 function buildSitemap() {
-  const routes = ['/', '/sitemap', '/accessibility'];
+  const routes = ['/', '/sitemap', '/accessibility', '/privacy'];
   for (const section of sections) {
     routes.push(`/${section.dir}`);
     for (const category of section.categories) {

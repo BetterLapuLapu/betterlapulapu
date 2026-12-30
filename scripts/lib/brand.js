@@ -104,9 +104,16 @@ export const img = (src, width, height, style = {}) => ({
   props: { src, width, height, style: { width, height, ...style } },
 });
 
-/** Renders a satori element tree to a PNG buffer */
-export async function renderPng(element, width, height) {
-  const svg = await satori(element, { width, height, fonts });
+/**
+ * Renders a satori element tree to a PNG buffer. extraFonts are added to the
+ * brand fonts, for designs with lettering of their own.
+ */
+export async function renderPng(element, width, height, extraFonts = []) {
+  const svg = await satori(element, {
+    width,
+    height,
+    fonts: [...fonts, ...extraFonts],
+  });
   // Satori draws text as paths, so resvg needs no fonts of its own
   return svgToPng(svg, { mode: 'width', value: width });
 }

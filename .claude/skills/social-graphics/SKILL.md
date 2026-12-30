@@ -38,6 +38,65 @@ and run the script, so every image stays on brand.
 8. **Report** the image paths and paste the caption and alt text from
    `post.md`.
 
+## Daily Facebook post
+
+The **Facebook post** workflow publishes `social/queue/<date>-<slug>.yaml` on
+its date, with no approval step (see `social/README.md`). So the check happens
+here: a mistake in the queue goes public.
+
+### Rules that always apply
+
+- **Service, not politics.** Speak to residents about what they need and where
+  to get it. No politicians by name, title or photo, no parties or elections,
+  no praise or blame of an administration, no slogans. Name the office or
+  service: "CSWDO", not who leads it.
+- **No medical advice.** No diagnosis, prognosis or treatment advice, and don't
+  judge how serious something is ("it's only a scratch", "this can kill"), even
+  if the article does. Say what service exists, and send people to a health
+  professional or the city's facility: "Pakonsulta dayon", "Adto sa City Health
+  Office".
+- **Only facts from the article** named in `source`. If hours conflict or are
+  missing, tell people to ask the office instead of picking one.
+- No link in the caption. Write a `comment` that fits this post: one line
+  about something useful the article adds. The publisher puts the article's
+  link after it, as the Page's one comment.
+
+### Pick the design by the kind of help
+
+| Template   | Use for                                       | Fields (* = required)                                                                            |
+| ---------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `sign`     | Anything free or on a fixed day               | `headline`\* (one word), `script`\*, `banner`\* (`small`, `large`), `where`\*, `hours`, `note`   |
+| `poster`   | Health and safety                             | `headline`\* (2 lines), `body`\* (2 lines), `where`\*, `hours`, `note`, `illustration` or `icon` |
+| `receipt`  | Money help                                    | `headline`\*, `accent`\*, `items`\* (3), `stamp`\* (2 lines), `body`\*, `note`, `title`          |
+| `folder`   | IDs, permits, certificates, property papers   | `headline`\* (2 lines), `tab`\*, `items`\* (up to 4), `where`\*, `hours`, `note`                 |
+| `street`   | Garbage, environment, roads, traffic, animals | `headline`\* (3 lines), `body`\* (2 lines), `where`\*, `hours`, `note`                           |
+| `notebook` | School, scholarships, training, jobs          | `headline`\*, `accent`\*, `items`\* (up to 3), `where`\*, `hours`, `note`                        |
+
+They come in portrait only. Use `|` and line breaks to choose where a headline
+breaks. If an article fits none of them, say so and propose a new design.
+Illustrations are SVGs in `scripts/social/illustrations/`, drawn for
+BetterLapuLapu; without one, `poster` shows the `icon` on a badge. Don't borrow
+art or characters from other projects.
+
+### Write the hook
+
+The headline and the caption's first line are the hook. Write about ten in
+Cebuano, then keep the one that passes all of these:
+
+1. The reader sees their own situation in it.
+2. It makes them want the answer, and the post gives it.
+3. One concrete detail, straight from the article.
+4. Readable in one breath, in words people in Lapu-Lapu use.
+5. No fear, shame, exaggeration or invented numbers.
+
+Open with the reader's situation, not a greeting: no "Mga Oponganon".
+
+### Queue it
+
+Copy a file in `social/queue/`, set `date`, `source`, `slug` and the fields,
+keep the "I-share" line and the disclaimer in the caption, then run
+`npm run social:check` and look at each `out/queue/<date>/image.png`.
+
 ## Templates
 
 | Template       | Use for                                                                 | Required fields     | Optional fields                                  |

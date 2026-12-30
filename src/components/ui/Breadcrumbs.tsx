@@ -28,6 +28,7 @@ const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items, className = '' }) => {
     search: t('common.search'),
     sitemap: t('common.sitemap'),
     accessibility: t('common.accessibility'),
+    privacy: t('common.privacy'),
   };
   for (const category of [
     ...serviceCategories.categories,

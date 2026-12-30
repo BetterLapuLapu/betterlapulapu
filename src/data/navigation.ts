@@ -9,6 +9,9 @@ export const REPORTS_HREF = '/government/reports-and-statistics';
 export const REPO_URL = 'https://github.com/BetterLapuLapu/betterlapulapu';
 export const ISSUES_URL = `${REPO_URL}/issues`;
 
+// The project's own address for privacy requests, never the city's
+export const PRIVACY_EMAIL = 'betterlapulapu@exisco.net';
+
 // Service navigation: a flat list of the site's main sections.
 export function getMainNavigation(t: TFunction): NavigationItem[] {
   return [
@@ -25,6 +28,7 @@ export function getSupportLinks(t: TFunction): NavigationItem[] {
   return [
     { label: t('common.sitemap'), href: '/sitemap' },
     { label: t('common.accessibility'), href: '/accessibility' },
+    { label: t('common.privacy'), href: '/privacy' },
     {
       label: t('nav.hotlines'),
       href: 'https://bettergov.ph/philippines/hotlines',
@@ -43,7 +47,7 @@ export function getFooterNavigation(t: TFunction, services: CategoryData) {
         title: t('footer.sections.about'),
         links: [
           { label: t('footer.links.aboutPortal'), href: '/about' },
-          // { label: 'Privacy Policy', href: '/privacy' },
+          { label: t('common.privacy'), href: '/privacy' },
           // { label: 'Terms of Use', href: '/terms' },
           { label: t('common.accessibility'), href: '/accessibility' },
           { label: t('footer.links.contactUs'), href: '/about' },

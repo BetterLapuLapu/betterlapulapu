@@ -11,6 +11,7 @@ import Government from './pages/Government';
 import Search from './pages/Search';
 import Sitemap from './pages/Sitemap';
 import Accessibility from './pages/Accessibility';
+import Privacy from './pages/Privacy';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { lazy, Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -93,6 +94,7 @@ function App() {
                 <Route path="/search" element={<Search />} />
                 <Route path="/sitemap" element={<Sitemap />} />
                 <Route path="/accessibility" element={<Accessibility />} />
+                <Route path="/privacy" element={<Privacy />} />
                 <Route path="/:lang/:documentSlug" element={<Document />} />
                 <Route path="/:documentSlug" element={<Document />} />
               </Routes>
