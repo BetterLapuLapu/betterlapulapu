@@ -308,3 +308,46 @@ export interface DistrictList {
   total: number;
   districts: DistrictCard[];
 }
+
+/**
+ * One line or project in the bicam data (`/api/v1/bicam/2027/departments/*`).
+ * Its project ids are the House comparison's, prefixed with the dataset
+ * ("dpwh:house-reading:4575"). Here 0 stands for "no such line" as well.
+ */
+export interface BicamRow {
+  id: string;
+  kind: 'project' | 'line';
+  headings: string[];
+  title?: string | null;
+  region?: string | null;
+  office?: string | null;
+  bicam_move_label?: string | null;
+  nep_php: number | null;
+  house_php: number | null;
+  senate_php: number | null;
+  bicam_php: number | null;
+  pdf_pages: Partial<Record<Stage, string>>;
+}
+
+export interface BicamDepartment {
+  id: string;
+  items: { total: number };
+  rows: BicamRow[];
+  url: string;
+}
+
+/** The four versions of the budget, in the order they were made. */
+export type Stage = 'nep' | 'house' | 'senate' | 'bicam';
+export const STAGES: readonly Stage[] = ['nep', 'house', 'senate', 'bicam'];
+export const STAGE_LABELS: Record<Stage, string> = {
+  nep: 'NEP',
+  house: 'House bill',
+  senate: 'Senate version',
+  bicam: 'Bicam report',
+};
+export const STAGE_NOTES: Record<Stage, string> = {
+  nep: 'the President’s proposal',
+  house: 'third reading',
+  senate: 'third reading',
+  bicam: 'ratified by Congress',
+};

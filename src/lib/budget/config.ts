@@ -28,6 +28,21 @@ export interface PlaceQuery {
   region?: string;
   /** Programs to search. Defaults to all four. */
   datasets?: DatasetKey[];
+  /**
+   * The same place in the bicam data, whose search matches a run of
+   * characters instead of words: a broad `q`, then the exact `title` test.
+   */
+  bicam: { q: string; title: RegExp };
+}
+
+/** A project that matters to the City but is not the City's alone. */
+export interface RelatedProject {
+  /** `<dataset>:<id>`, as in the bicam data. */
+  key: string;
+  /** The search that finds it in the bicam data. */
+  q: string;
+  /** Why it is shown, and not counted, in a sentence a reader can check. */
+  reason: string;
 }
 
 /** A line removed by hand. Every exclusion is published on the About page. */
@@ -49,6 +64,10 @@ export interface PortalConfig {
     /** Legislative districts to show cards for: "leg:lapu-lapu-city:lone". */
     districts?: string[];
     exclude?: Exclusion[];
+    /** Shown on their own, never added to the City's totals. */
+    related?: RelatedProject[];
+    /** The DepEd schools division, as the documents print it. */
+    schoolsDivision?: string;
   };
 }
 
@@ -58,7 +77,14 @@ export const portalConfig: PortalConfig = {
   shortName: 'Lapu-Lapu City',
   scope: {
     // "Lapu Lapu" (both words) also matches "Lapu-Lapu" and "Lapu- Lapu".
-    places: [{ label: 'Lapu-Lapu', q: 'Lapu Lapu', region: 'VII' }],
+    places: [
+      {
+        label: 'Lapu-Lapu',
+        q: 'Lapu Lapu',
+        region: 'VII',
+        bicam: { q: 'Lapu', title: /lapu[\s-]*lapu/i },
+      },
+    ],
     districts: ['leg:lapu-lapu-city:lone'],
     exclude: [
       {
@@ -72,6 +98,21 @@ export const portalConfig: PortalConfig = {
           'Lapu-Lapu Street is a street in Cebu City, maintained by the Cebu City District Engineering Office.',
       },
     ],
+    related: [
+      {
+        key: 'dpwh:house-reading:16',
+        q: 'Mactan',
+        reason:
+          'It links Mactan Island to mainland Cebu, so its cost is not the City’s alone.',
+      },
+      {
+        key: 'dpwh:house-reading:536',
+        q: 'Mactan',
+        reason:
+          'Its title names Mactan, the island the City shares with Cordova, and not the City.',
+      },
+    ],
+    schoolsDivision: 'Division of Lapu-lapu City',
   },
 };
 
@@ -83,13 +124,24 @@ export const API_BASE = (
 /** Where the open-source portal this section is built on lives. */
 export const SOURCE_CODE_URL =
   'https://github.com/bettergovph/transparency-portal';
-/** The national FY 2027 House bill section on budget.bettergov.ph. */
-export const NATIONAL_URL = 'https://budget.bettergov.ph/hgab/2027/overview';
+/** The national FY 2027 bicam section on budget.bettergov.ph. */
+export const NATIONAL_URL = 'https://budget.bettergov.ph/bicam/2027/overview';
+/** Where the Senate's documents are listed. */
+export const SENATE_SOURCES_URL =
+  'https://budget.bettergov.ph/senate/2027/sources';
+
+/**
+ * Where the bill stands. Update this (and BUDGET_DESCRIPTION, the budget
+ * entries in src/data/government*.yaml and the note in Reports.tsx) once the
+ * President signs it: vetoed items would change the final amounts.
+ */
+export const BILL_STAGE =
+  'Both chambers of Congress ratified the bicameral conference committee report on December 23, 2026. It becomes law when the President signs it, and the President may veto items, so these amounts can still change.';
 
 export const BUDGET_PATH = '/government/budget-projects';
 export const BUDGET_TITLE = 'FY 2027 Budget Projects';
 export const BUDGET_DESCRIPTION =
-  'Every project in the proposed FY 2027 national budget whose title names Lapu-Lapu City, in the NEP and the House bill (House Bill 10858), which are not yet law: amounts, status and the source page for each.';
+  'What the FY 2027 national budget holds for Lapu-Lapu City, compared across the NEP, the House bill, the Senate version and the bicam report that Congress ratified: projects, schools and the source page for each amount.';
 
 export const projectPath = (dataset: string, id: string) =>
   `${BUDGET_PATH}/projects/${dataset}/${encodeURIComponent(id)}`;

@@ -5,7 +5,14 @@ import { Text } from '../../components/ui/Text';
 import DataTable, { type Column } from '../../components/reports/DataTable';
 import { Await, Disclaimers, External } from '../../components/budget/Bits';
 import BudgetShell from '../../components/budget/BudgetShell';
-import { BUDGET_TITLE, SOURCE_CODE_URL } from '../../lib/budget/config';
+import {
+  BILL_STAGE,
+  BUDGET_TITLE,
+  NATIONAL_URL,
+  SENATE_SOURCES_URL,
+  SOURCE_CODE_URL,
+  portalConfig,
+} from '../../lib/budget/config';
 import { useBudgetPortal } from '../../lib/budget/context';
 import { count, date, plural } from '../../lib/budget/format';
 import type { QueryReport, ScopeResult } from '../../lib/budget/scope';
@@ -19,9 +26,10 @@ const DESCRIPTION =
 const READING_RULES = [
   'These are amounts in the budget documents, not money spent.',
   'Amounts are pesos, as each document publishes them. A dash means that document has no such line; it does not mean zero.',
-  'The NEP and the House bill are two versions of one budget. Compare them; never add them together.',
-  '“In the House bill only” and “In the NEP only” are candidates: leads to check, not confirmed insertions or deletions. Some are lines that were renamed or re-scoped.',
-  '“Unconfirmed match” marks a pairing made on a similar name rather than an exact one.',
+  'The NEP, the House bill, the Senate version and the bicam report are four versions of one budget. Compare them; never add them together.',
+  BILL_STAGE,
+  '“Added by Congress” and “In the NEP, not in the bicam report” compare the two documents line by line. They are leads to check, not findings about anyone: some lines were renamed, merged or re-scoped.',
+  '“Unconfirmed match” marks a NEP and House pairing made on a similar name rather than an exact one.',
   'A DPWH office that serves several districts (Tier B) is shown whole; its money is never split between them. Money under the DPWH Central Office or a regional office is on no district card.',
 ];
 
@@ -79,7 +87,7 @@ function AboutView({
             </>
           ) : (
             <>
-              have a title naming <strong>{String(q.params.q)}</strong>
+              have a title naming <strong>{q.label}</strong>
             </>
           )}
           {q.region && (
@@ -95,7 +103,8 @@ function AboutView({
       key: 'program',
       header: 'Program',
       sortable: false,
-      value: q => label(q.dataset),
+      value: q =>
+        `${label(q.dataset)}, ${q.source === 'bicam' ? 'all four versions' : 'NEP and House bill'}`,
     },
     {
       key: 'found',
@@ -127,7 +136,7 @@ function AboutView({
     <BudgetShell
       eyebrow={BUDGET_TITLE}
       title={`Where these ${plural(scope.projects.length, 'project')} come from`}
-      lede="Every figure comes from the BetterGov.ph Budget API, which sets the House bill against the NEP project by project. This page lists the questions asked of the API; every line it returns is shown, except those removed by hand below."
+      lede="Every figure comes from the BetterGov.ph Budget API, which reads the NEP, the House bill, the Senate version and the bicam report line by line. This page lists the questions asked of the API; every line it returns is shown, except those removed by hand below."
     >
       <section aria-labelledby="q-h">
         <Heading level={2} size="l" id="q-h">
@@ -136,7 +145,9 @@ function AboutView({
         <DataTable
           columns={columns}
           rows={scope.queries}
-          rowKey={(q, i) => `${q.kind}:${q.dataset}:${q.label}:${i}`}
+          rowKey={(q, i) =>
+            `${q.source}:${q.kind}:${q.dataset}:${q.label}:${i}`
+          }
           searchable={false}
           pageSize={50}
         />
@@ -146,7 +157,10 @@ function AboutView({
           project whose title does not name it is not listed. The City’s DPWH
           office, the Cebu 6th District Engineering Office, also serves Mandaue
           City and Cebu’s 6th district, so its whole ledger is not listed here;
-          its card links to all of its lines.
+          its card links to all of its lines. The schools section is every
+          Department of Education line under “
+          {portalConfig.scope.schoolsDivision}
+          ”.
         </Text>
       </section>
 
@@ -204,6 +218,16 @@ function AboutView({
           The documents
         </Heading>
         <ul className="type-body space-y-2.5">
+          <li>
+            <External href={NATIONAL_URL}>
+              Bicameral conference committee report on House Bill 10858
+            </External>
+          </li>
+          <li>
+            <External href={SENATE_SOURCES_URL}>
+              Senate versions of the bill
+            </External>
+          </li>
           {overview.documents.map(d => (
             <li key={d.key}>
               <External href={d.pdf_url}>{d.title}</External>
@@ -230,9 +254,12 @@ function AboutView({
         <Heading level={2} size="l" id="n-h">
           Notices
         </Heading>
-        <Disclaimers items={[...disclaimers.values()]} notice={meta.notice} />
+        <Disclaimers
+          items={[...disclaimers.values()]}
+          notice={[scope.bicamMeta?.notice, meta.notice]}
+        />
         <Text size="sm" className="mt-[20px] text-ink-secondary">
-          Data version: comparison{' '}
+          Data version: NEP and House comparison{' '}
           <a
             href={`${meta.source_repo}/tree/${meta.source_commit}`}
             target="_blank"

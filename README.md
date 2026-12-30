@@ -11,7 +11,7 @@ A modern, multilingual, and accessible website template designed specifically fo
 - **🎨 Customizable**: Easy theming and branding customization
 - **⚡ Fast Performance**: Built with Vite for optimal loading speeds
 - **🔍 SEO Optimized**: Built-in SEO with react-helmet, meta tags, and Open Graph support
-- **💰 Budget Transparency**: FY 2027 national budget projects for the City (`/government/budget-projects`), adapted from the BetterGov.ph [Transparency Portal](https://github.com/bettergovph/transparency-portal)
+- **💰 Budget Transparency**: FY 2027 national budget projects and schools money for the City, compared across the NEP, House, Senate and bicam versions (`/government/budget-projects`), adapted from the BetterGov.ph [Transparency Portal](https://github.com/bettergovph/transparency-portal)
 
 ## 🚀 Quick Start
 

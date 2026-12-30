@@ -6,7 +6,13 @@ import {
   type Async,
   type PortalState,
 } from '../../lib/budget/context';
-import { resolveScope, type ScopeResult } from '../../lib/budget/scope';
+import {
+  officeLedger,
+  printedOffice,
+  resolveScope,
+  type OfficeLedger,
+  type ScopeResult,
+} from '../../lib/budget/scope';
 
 const toError = (e: unknown) => (e instanceof Error ? e : new Error(String(e)));
 
@@ -60,23 +66,42 @@ export default function BudgetPortalProvider({
   // requests are not cached by the client).
   const loads = useMemo(() => {
     const scope = resolveScope(client, config);
+    const districts = scope.then(s =>
+      Promise.all(
+        districtIds(s, config.scope.districts ?? []).map(id =>
+          client.district(id)
+        )
+      )
+    );
+    const ledgers = districts.then(async list => {
+      const names = new Set(
+        list
+          .flatMap(e => e.data.offices)
+          .filter(o => o.kind === 'district_engineering_office')
+          .map(printedOffice)
+      );
+      return new Map(
+        await Promise.all(
+          [...names].map(async (name): Promise<[string, OfficeLedger]> => [
+            name,
+            await officeLedger(client, name),
+          ])
+        )
+      );
+    });
     return {
       attempt,
       overview: client.overview(),
       scope,
-      districts: scope.then(s =>
-        Promise.all(
-          districtIds(s, config.scope.districts ?? []).map(id =>
-            client.district(id)
-          )
-        )
-      ),
+      districts,
+      ledgers,
     };
   }, [client, config, attempt]);
 
   const overview = useSettled(loads.overview);
   const scope = useSettled(loads.scope);
   const districts = useSettled(loads.districts);
+  const ledgers = useSettled(loads.ledgers);
 
   const value: PortalState = {
     config,
@@ -84,6 +109,7 @@ export default function BudgetPortalProvider({
     overview,
     scope,
     districts,
+    ledgers,
     retry: () => setAttempt(n => n + 1),
   };
   return (

@@ -43,8 +43,8 @@ categories:
         slug: 'documents'
   - category: 'FY 2027 Budget Projects'
     slug: 'budget-projects'
-    description: 'Every project in the proposed FY 2027 national budget whose title names Lapu-Lapu City, in the NEP and the House bill: amounts, status and the source page for each. Not yet law.'
-    summary: 'Proposed national budget projects for the City in 2027.'
+    description: 'What the FY 2027 national budget holds for Lapu-Lapu City, compared across the NEP, the House bill, the Senate version and the bicam report that Congress ratified. Not yet signed into law.'
+    summary: 'National budget projects and schools money for the City in 2027.'
     icon: 'HardHat'
     subcategories:
       - name: 'About the Data'

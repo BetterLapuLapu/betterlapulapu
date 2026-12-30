@@ -9,6 +9,7 @@ import BudgetPortalProvider from './BudgetPortalProvider';
 
 const TABS = [
   { to: BUDGET_PATH, hash: '', label: 'Projects' },
+  { to: BUDGET_PATH, hash: '#schools', label: 'Schools' },
   { to: BUDGET_PATH, hash: '#offices', label: 'Offices and districts' },
   { to: `${BUDGET_PATH}/about-the-data`, hash: '', label: 'About the data' },
 ];
@@ -72,7 +73,9 @@ export default function BudgetShell({
               const active =
                 tab.to === BUDGET_PATH
                   ? !pathname.startsWith(`${BUDGET_PATH}/about`) &&
-                    (tab.hash ? hash === tab.hash : hash !== '#offices')
+                    (tab.hash
+                      ? hash === tab.hash
+                      : !TABS.some(t => t.hash && t.hash === hash))
                   : pathname === tab.to;
               return (
                 <Link
@@ -121,9 +124,10 @@ export default function BudgetShell({
           >
             CC BY 4.0
           </a>
-          . This site lists only the projects whose title names Lapu-Lapu City
-          and adds up the totals shown; each project’s figures are as the API
-          publishes them.
+          . This site lists only the projects and school lines that name
+          Lapu-Lapu City, sorts them by how they changed from the NEP, and adds
+          up the totals shown; each project’s figures are as the API publishes
+          them.
         </p>
       </div>
     </div>
