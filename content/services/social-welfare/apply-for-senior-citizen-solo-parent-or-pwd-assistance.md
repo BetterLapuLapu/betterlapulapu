@@ -127,6 +127,7 @@ A: The city's midyear and year-end cash aid for senior citizens and PWDs asks fo
 
 ## Related Services
 
+- [Get a PWD certificate from the City Health Office](/services/health-services/get-a-pwd-certificate-from-the-city-health-office)
 - [Claim senior citizen cash gifts and incentives](/services/social-welfare/claim-senior-citizen-cash-gifts-and-incentives)
 - [Get therapy and special education for children with disabilities](/services/social-welfare/get-therapy-and-special-education-for-children-with-disabilities)
 - [Request a social case study or welfare certificate](/services/social-welfare/request-a-social-case-study-or-welfare-certificate)

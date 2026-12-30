@@ -95,3 +95,9 @@ pages:
 
   - slug: 'sangguniang-panlungsod-secretariat'
     description: 'Certified true copy sa mga naaprobahang ordinansa ug resolusyon, tubag sa mga sulat sa pangutana, ug sertipikasyon sa mga pahibalo nga gipaskin sa bulletin board sa konseho.'
+
+  - slug: 'city-health-office'
+    description: 'Libreng check-up, tambal, bakuna, pag-atiman sa ngipon ug TB, pagtambal sa pinaakan sa hayop, Health Card, Sanitary Permit ug burial permit. Bukas Lunes hangtod Biyernes, 8:00 AM hangtod 5:00 PM.'
+
+  - slug: 'information-technology-office'
+    description: 'Nagdumala sa libreng City eLibrary, motubag sa mga email ug mensahe sa Facebook para sa siyudad, ug mo-operate sa LED wall sa Hoops Dome. 3rd Floor, Tourism Building, City Hall, Pusok; tel. (032) 343-6407.'

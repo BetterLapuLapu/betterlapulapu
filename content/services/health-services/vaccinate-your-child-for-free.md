@@ -1,62 +1,110 @@
 # Vaccinate your child for free — Lapu-Lapu City
 
-The City Health Office provides free vaccines to protect children from serious illnesses. Parents and guardians can bring their children to their local health center for immunization under the Expanded Program on Immunization (EPI).
+Health centers in Lapu-Lapu City give children free vaccines against serious diseases. Pregnant women can also get tetanus toxoid, which protects their babies from neonatal tetanus.
 
 ---
 
 ## What You Need to Know
 
-| Information         | Details                                                                  |
-| ------------------- | ------------------------------------------------------------------------ |
-| **Where**           | Health Centers in Lapu-Lapu City                                         |
-| **When**            | Every Wednesday, 8:00 AM – 4:00 PM (except holidays)                     |
-| **Requirements**    | ECCD card (first-time clients will be given one). Referral is optional.  |
-| **Cost**            | Free                                                                     |
-| **Processing Time** | About 30–40 minutes depending on the number of children being vaccinated |
+| Information         | Details                                                                                          |
+| ------------------- | ------------------------------------------------------------------------------------------------ |
+| **Where**           | Health centers in Lapu-Lapu City                                                                 |
+| **When**            | Every Wednesday, 8:00 AM – 4:00 PM (except holidays)                                             |
+| **Requirements**    | Early Childhood Care and Development (ECCD) card from the health center. A referral is optional. |
+| **Cost**            | Free                                                                                             |
+| **Processing Time** | About 30 minutes                                                                                 |
 
 ---
 
 ## How to Apply
 
-1. **Get a priority number at the health center**
-   - Staff will provide you with a queue number and your child’s record will be checked or issued.
+### Step 1: Get a priority number
 
-2. **Attend a pre-immunization session**
-   - Health workers will explain the vaccines, dosage, and procedures.
+- Staff give you a queue number and get your child's record (about 5 minutes).
 
-3. **Have your child vaccinated**
-   - Vaccines will be administered by trained health staff. Parents or guardians should hold the child securely during the procedure.
+### Step 2: Listen to the briefing
 
-4. **Attend a post-immunization session**
-   - Staff will discuss possible side effects, precautions, and follow-up instructions.
+- A nurse or midwife explains the vaccines (about 10 minutes).
+
+### Step 3: Have your child vaccinated
+
+- Your child gets the routine vaccine that is due (about 5 minutes).
+
+### Step 4: Stay for advice
+
+- A nurse tells you what to expect after the vaccine and when to come back (about 10 minutes).
 
 ---
 
 ## Requirements
 
-### Documents You Need to Bring
+### Documents Needed
 
-- [ ] ECCD Card (first-timers will be issued one)
-- [ ] Referral (optional)
+- [ ] ECCD card - health center
+- [ ] Referral (optional) - hospital or clinic
 
-### Who Can Apply
+### Eligibility
 
-- Parents or guardians of children residing in Lapu-Lapu City
+- Infants in Lapu-Lapu City
+- Pregnant women who live in Lapu-Lapu City
+
+---
+
+## Official Citizen's Charter
+
+### National Immunization Program
+
+The City Health Office (CHO) provides immunization services to children against vaccine preventable diseases and administers tetanus toxoid immunization to pregnant women to prevent tetanus neonatorum in infants.
+
+|                          |                                                                                                                                |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| **Who May Avail**        | Infants of Lapu-Lapu City who avails the expanded immunization services and pregnant women who are residents of Lapu-Lapu City |
+| **Office/Division**      | Health Centers of Lapu-Lapu City                                                                                               |
+| **Classification**       | Simple                                                                                                                         |
+| **Type of Transaction**  | Government to Clients                                                                                                          |
+| **Service Availability** | Wednesday Immunization Day, 8:00 AM – 4:00 PM (except holidays)                                                                |
+
+#### Checklist of Requirements
+
+| Requirements        | Where to Secure    |
+| ------------------- | ------------------ |
+| ECCD Card           | Health Center      |
+| Referral (optional) | Hospital or Clinic |
+
+#### Process of Availing the Service
+
+| Client Steps                      | Agency Actions                                                                 | Fees | Processing Time | Person Responsible            |
+| --------------------------------- | ------------------------------------------------------------------------------ | ---- | --------------- | ----------------------------- |
+| Approach for priority number      | Provide queue number and retrieve patient record                               | None | 5 minutes       | Barangay Health Worker        |
+| Wait for your number to be called | Conduct pre-immunization briefing                                              | None | 10 minutes      | Public Health Nurse / Midwife |
+| Bring child for vaccination       | Administer routine vaccine as scheduled                                        | None | 5 minutes       | Public Health Nurse / Midwife |
+| Return to waiting area            | Provide post-immunization advice and inform for the next immunization schedule | None | 10 minutes      | Public Health Nurse           |
+| **Total:**                        |                                                                                |      | **30 minutes**  |                               |
+
+_Source: Lapu-Lapu City Citizen's Charter — [City Health Office](https://lapulapucitygov.ph/citizen-charter) (choose City Health Office on the city's charter page). Staff names and fees may have changed since publication; confirm with the office._
 
 ---
 
 ## Contact Information
 
-- **Office**: Local Health Centers under the City Health Office
-- **Address**: [Nearest Health Center – varies by barangay]
-- **Phone**: [To be provided by each health center]
-- **Email**: [To be provided]
+- **Office**: Your barangay health center, under the City Health Office
 - **Hours**: Every Wednesday, 8:00 AM – 4:00 PM (except holidays)
-- **Facebook**: [Official page if available]
 
 ---
 
 ## Frequently Asked Questions
 
 **Q: Which vaccines are available?**
-A: The program incl
+A: Routine childhood vaccines include BCG, Pentavalent, OPV/IPV, MMR, Hepatitis B and PCV13. Ask your health center which one your child is due for.
+
+**Q: Do I have to pay?**
+A: No. The vaccines are free.
+
+---
+
+## Related Services
+
+- [Access prenatal check-ups and supplements](/services/health-services/access-prenatal-check-ups-and-supplements)
+- [Get free check-ups and consultations](/services/health-services/get-free-check-ups-and-consultations)
+- [Get counseling and services for family planning](/services/health-services/get-counseling-and-services-for-family-planning)
+- [City Health Office](/government/departments/city-health-office)

@@ -10,7 +10,7 @@ This guide shows where to find **clubs, student organizations, competitions, ser
 2. **DepEd Lapu-Lapu City Division** — division-wide contests, trainings, and circulars:
    - Website: https://depedlapulapu.net.ph/
    - FB page: https://www.facebook.com/DepEDLLC/
-3. **City facilities** — the **Lapu-Lapu City e-Library (Hoops Dome, Gun-ob)** runs study support and computer/printing access (open daily 8:00 a.m.–12:00 midnight):
+3. **City facilities** — the **Lapu-Lapu City e-Library (Hoops Dome, Gun-ob)** runs study support and computer/printing access (open Monday to Friday, 8:00 a.m.–12:00 midnight):
    - SunStar article: https://www.sunstar.com.ph/cebu/lapu-lapu-city-reopens-e-library
    - The POST coverage: https://thepost.net.ph/news/nation/lapu-lapu-city-library-reopens-offers-free-study-space-and-digital-access-for-students/
 

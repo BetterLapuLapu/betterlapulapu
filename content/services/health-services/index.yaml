@@ -52,19 +52,19 @@ pages:
 
   - name: "Apply for a Health Card for work or study"
     slug: "apply-for-a-health-card-for-work-or-study"
-    description: "Available to job applicants, students, OJTs, massage therapists, and CSWs. Requires lab results, chest X-ray, and drug test. Fees: Php 155–515 depending on type. Open Mon–Fri, 8:00am–5:00pm (except holidays)."
+    description: 'For job applicants, food handlers, students, OJTs, entertainers, spa workers and CSWs. Requires lab results and a chest X-ray. ₱155, or ₱515 with the hepatitis A test. Mon–Fri, 8:00am–5:00pm (except holidays).'
 
   - name: "Secure a Sanitary Permit for your business"
     slug: "secure-a-sanitary-permit-for-your-business"
-    description: "For all business establishments in Lapu-Lapu City. Requires health cards of employees, water test (for food businesses), inspection report, and receipt of sanitary fee (Php 100–300). Open Mon–Fri, 8:00am–5:00pm."
+    description: 'For all businesses in Lapu-Lapu City. You get a temporary permit when you renew your business permit, then the signed permit after an inspection. About 2–3 hours if you comply, up to 14 days if not. Mon–Fri, 8:00am–5:00pm.'
 
   - name: "Get free check-ups and consultations"
     slug: "get-free-check-ups-and-consultations"
-    description: "Free consultations at health centers. Requires treatment record or referral. Open Mon–Fri, 8:00am–5:00pm (except holidays)."
+    description: 'Free consultations for residents at health centers, about 35 minutes. First-timers get a treatment record there. Mon–Fri, 8:00am–5:00pm (except holidays).'
 
   - name: "Receive dental care and treatment"
     slug: "receive-dental-care-and-treatment"
-    description: "For residents and day care centers. Includes cleaning, filling, extraction, fluoride, and free toothbrush/toothpaste. Fees: Php 100–200 per tooth, some services free. Open Mon–Fri, 8:00am–5:00pm."
+    description: 'Free dental check-ups, procedures and fluoride for residents. Come in person. Mon–Fri, 8:00am–5:00pm (except holidays and Libreng Serbisyo schedules).'
 
   - name: "Vaccinate your child for free"
     slug: "vaccinate-your-child-for-free"
@@ -72,7 +72,7 @@ pages:
 
   - name: "Access prenatal check-ups and supplements"
     slug: "access-prenatal-check-ups-and-supplements"
-    description: "For pregnant women. Requires Mother and Child Booklet & HBMR. Free check-ups and supplements (Tetanus Toxoid, Ferrous Sulfate, Multivitamins, Calcium). Open Tuesday, 8:00am–1:00pm (except holidays)."
+    description: 'Free check-ups, vaccines and supplements for pregnant women and breastfeeding mothers. Requires a Mother and Child Booklet. Tuesdays, 8:00am–1:00pm (except holidays).'
 
   - name: "Claim free medicines with a prescription"
     slug: "claim-free-medicines-with-a-prescription"
@@ -80,7 +80,7 @@ pages:
 
   - name: "Get rabies vaccination after an animal bite"
     slug: "get-rabies-vaccination-after-an-animal-bite"
-    description: "For residents bitten by dogs, cats, or bats. Requires proof of exposure and residency certificate. Free rabies vaccination. Open Mon, Tue, Thu, Fri – 8:00am–5:00pm (except holidays)."
+    description: 'For anyone bitten or scratched by a dog or cat. Walk-ins accepted. Free for residents; non-residents pay for the vaccine. Mon–Fri, 8:00am–5:00pm; Sat, 8:00am–3:00pm (except holidays).'
 
   - name: "Take a drug test for employment or compliance"
     slug: "take-a-drug-test-for-employment-or-compliance"
@@ -88,11 +88,11 @@ pages:
 
   - name: "Receive free TB testing and treatment"
     slug: "receive-free-tb-testing-and-treatment"
-    description: "For symptomatic TB patients, those with chest X-ray findings, or referrals. Requires chest X-ray and referral. Free tests and medicines. Available Mon–Fri, 8:00am–5:00pm at CHO, 8:00am–4:00pm at health centers (except holidays)."
+    description: 'Free tests, medicines and follow-up for people with TB symptoms, chest X-ray findings or referrals. Bring a recent chest X-ray result. Mon–Fri, 8:00am–5:00pm (except holidays).'
 
   - name: "Get counseling and services for family planning"
     slug: "get-counseling-and-services-for-family-planning"
-    description: "For clients seeking family planning services. Requires personal appearance for counseling. Free service. Open Mon–Fri, 8:00am–4:00pm, Sat 8:00am–1:00pm (except holidays)."
+    description: 'Free counseling for individuals and couples at health centers, about 25 minutes. No documents needed. Mon–Fri, 8:00am–4:00pm; Sat, 8:00am–1:00pm (except holidays).'
 
   - name: "Take a COVID-19 test if you have symptoms"
     slug: "take-a-covid-19-test-if-you-have-symptoms"
@@ -100,4 +100,16 @@ pages:
 
   - name: "Get a hygiene check-up at the Social Hygiene Clinic"
     slug: "get-a-hygiene-check-up-at-the-social-hygiene-clinic"
-    description: "For CSWs and referred patients. Requires health card, hygiene fee receipt, lab results, and referral. Fees: Health Card Php 20, CBC Php 60, Stool Php 25, Urinalysis Php 30, HBsAg Php 80, HIV Php 90, Hygiene Fee Php 20. Open Mon–Fri, 8:00am–2:30pm (except holidays)."
+    description: 'For CSWs, referred patients and walk-ins. Requires a Health Card, lab results and the hygiene fee receipt. Results the same day at 4:00pm. Mon–Fri, 8:00am–5:00pm (except holidays).'
+
+  - name: 'Register for free primary care with PhilHealth YAKAP'
+    slug: 'register-for-philhealth-yakap'
+    description: 'Free check-ups, tests and medicines for PhilHealth members and dependents not yet registered with another YAKAP clinic. Bring your PhilHealth number, valid ID and a smartphone with eGovPH. Mon–Fri, 8:00am–5:00pm.'
+
+  - name: 'Get a PWD certificate from the City Health Office'
+    slug: 'get-a-pwd-certificate-from-the-city-health-office'
+    description: 'Free certificate, new or renewal, for verified persons with disability. Bring a medical certificate and proof of residency. About 23 minutes. Mon–Fri, 8:00am–5:00pm (except holidays).'
+
+  - name: 'Get a burial, transfer or exhumation permit'
+    slug: 'get-a-burial-transfer-or-exhumation-permit'
+    description: 'Have a death certificate reviewed and get a burial (₱20), transfer (₱150–₱300) or exhumation (₱50) permit from the City Health Office. Mon–Fri, 8:00am–5:00pm (except holidays).'

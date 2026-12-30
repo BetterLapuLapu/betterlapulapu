@@ -23,11 +23,11 @@ The Lapu-Lapu City Government offers free **check-ups, medicines, and vaccines**
 
 ## 3. Free Vaccines & Immunization
 
-| Beneficiary       | Vaccine/Service                                          | Where                        | Schedule                        | Requirements                                             |
-| ----------------- | -------------------------------------------------------- | ---------------------------- | ------------------------------- | -------------------------------------------------------- |
-| Children          | BCG, Pentavalent, OPV/IPV, MMR, Hepatitis B, PCV13 (EPI) | Barangay Health Centers      | Typically Wednesdays, 8 AM–4 PM | ECCD card (first-timers can get one onsite)              |
-| Pregnant women    | Tetanus Toxoid vaccine + supplements                     | Barangay Health Centers      | During prenatal services        | Proof of pregnancy, ECCD/record                          |
-| Animal bite cases | Anti-rabies vaccine (first dose free)                    | Animal Bite Treatment Center | Clinic hours                    | Proof of Lapu-Lapu residency (e.g., voter’s certificate) |
+| Beneficiary       | Vaccine/Service                                                             | Where                        | Schedule                           | Requirements                                                      |
+| ----------------- | --------------------------------------------------------------------------- | ---------------------------- | ---------------------------------- | ----------------------------------------------------------------- |
+| Children          | BCG, Pentavalent, OPV/IPV, MMR, Hepatitis B, PCV13 (EPI)                    | Barangay Health Centers      | Typically Wednesdays, 8 AM–4 PM    | ECCD card (first-timers can get one onsite)                       |
+| Pregnant women    | Tetanus Toxoid vaccine + supplements                                        | Barangay Health Centers      | Tuesdays, 8 AM–1 PM                | Mother and Child Booklet                                          |
+| Animal bite cases | Anti-rabies vaccine (free for residents; non-residents pay for the vaccine) | Animal Bite Treatment Center | Mon–Fri, 8 AM–5 PM; Sat, 8 AM–3 PM | Registration form; PhilHealth ID or MDR for Category III exposure |
 
 ---
 
@@ -37,5 +37,5 @@ The Lapu-Lapu City Government offers free **check-ups, medicines, and vaccines**
 2. **Medicines** → Bring a doctor’s prescription/referral; submit at CHO pharmacy window.
 3. **Child immunization** → Visit your barangay health center on immunization day with ECCD card.
 4. **Pregnancy services** → Attend prenatal visits at the barangay health center for free vaccine and supplements.
-5. **Anti-rabies** → Report to the Animal Bite Treatment Center; bring proof of residency.
+5. **Anti-rabies** → Go to the Animal Bite Treatment Center right away; walk-ins are accepted.
 6. **Senior citizen medicines** → Visit participating partner pharmacies; follow MAIFIPP guidelines.

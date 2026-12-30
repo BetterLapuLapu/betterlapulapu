@@ -27,16 +27,16 @@ Below are **city-led** or **LGU-facilitated** programs you can use for study sup
 
 **What it is**
 
-- A **government-run e-Library** offering **free internet, computer use, and printing** for students; open **daily 8:00 a.m.–12:00 midnight** at **Hoops Dome, Brgy. Gun-ob**.
+- A **government-run e-Library** offering **free internet, computer use, and printing** for students, job seekers and residents; open **Monday to Friday, 8:00 a.m.–12:00 midnight** at **Hoops Dome, Brgy. Gun-ob**. See [how to use the City eLibrary](/services/education/use-free-computers-and-printing-at-the-city-elibrary).
 
 **How to access**
 
 1. Go to the **Lapu-Lapu City e-Library (Hoops Dome)** during operating hours.
-2. Sign the logbook; follow usage limits (to give everyone a turn).
+2. Show a valid ID and sign the logbook; follow usage limits (to give everyone a turn).
 
 **Links**
 
-- SunStar: **E-Library reopens; open daily 8 a.m.–12 midnight** (July 26, 2025)
+- SunStar: **E-Library reopens** (July 26, 2025; it reported daily hours, but the city's 2026 charter lists Monday to Friday)
 - The POST: **City library reopens, free digital access & printing** (July 28, 2025)
 - Background: **City launched first gov’t e-Library** (2019) — Cebu Daily News
 

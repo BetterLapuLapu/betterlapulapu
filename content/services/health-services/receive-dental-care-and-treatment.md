@@ -1,84 +1,104 @@
 # Receive dental care and treatment — Lapu-Lapu City
 
-Lapu-Lapu City residents can visit the City Health Office for affordable dental services. These include tooth extraction, cleaning, fillings, and preventive care. Day Care Centers also receive free fluoride treatment and dental kits.
+Residents of Lapu-Lapu City can get dental check-ups, procedures, and preventive care such as fluoride treatment at the City Health Office for free.
 
 ---
 
 ## What You Need to Know
 
-| Information                                      | Details                                               |
-| ------------------------------------------------ | ----------------------------------------------------- |
-| **Where**                                        | City Health Office – Dental Section                   |
-| **When**                                         | Monday to Friday, 8:00 AM – 5:00 PM (except holidays) |
-| **Requirements**                                 | Patient record and referral form (if applicable)      |
-| **Cost**                                         | Oral prophylaxis – Php 200 per tooth                  |
-| Permanent filling – Php 200 per tooth            |                                                       |
-| Tooth extraction – Php 100 per tooth             |                                                       |
-| Fluoride application – Free (Day Care Center)    |                                                       |
-| Toothbrush & toothpaste – Free (Day Care Center) |                                                       |
-| **Processing Time**                              | Around 30–40 minutes depending on treatment           |
+| Information         | Details                                                                              |
+| ------------------- | ------------------------------------------------------------------------------------ |
+| **Where**           | City Health Office – Dental Unit                                                     |
+| **When**            | Monday to Friday, 8:00 AM – 5:00 PM (except holidays and Libreng Serbisyo schedules) |
+| **Requirements**    | Come in person. Bring a referral form if you have one.                               |
+| **Cost**            | Free. The charter lists no fees.                                                     |
+| **Processing Time** | About 42 minutes                                                                     |
 
 ---
 
 ## How to Apply
 
-1. **Register at the dental section**
-   - Write your name in the logbook and get a queue number.
+### Step 1: Register in the logbook
 
-2. **Initial check-up**
-   - Staff will record your vital signs and blood pressure.
+- You get a queue number, and a dental aide takes your vital signs (about 7 minutes).
 
-3. **Dental examination**
-   - The dentist will examine your teeth and gums.
+### Step 2: Have a dental examination
 
-4. **Get dental treatment**
-   - Services include cleaning, fillings, or tooth extraction. Fluoride and dental kits are given free to Day Care Centers.
+- The dentist examines your teeth and gums (about 5 minutes).
 
-5. **Receive medicine if prescribed**
-   - The dentist will prescribe or provide medicines if available.
+### Step 3: Receive treatment
+
+- The dentist does the procedure and prescribes medicine if you need it (about 30 minutes).
 
 ---
 
 ## Requirements
 
-### Documents You Need to Bring
+### Documents Needed
 
-- [ ] Patient record
-- [ ] Referral form
+- [ ] Referral form, if you have one - health center or doctor
 
-### Who Can Apply
+### Eligibility
 
 - Residents of Lapu-Lapu City
-- Day Care Centers in Lapu-Lapu City
+- The patient must come in person
+
+---
+
+## Official Citizen's Charter
+
+### Dental Services
+
+|                          |                                                                                                      |
+| ------------------------ | ---------------------------------------------------------------------------------------------------- |
+| **Who May Avail**        | Residents of Lapu-Lapu City who needs procedures, check-ups and preventive care like fluoridization. |
+| **Office/Division**      | Dental Unit                                                                                          |
+| **Classification**       | Simple                                                                                               |
+| **Type of Transaction**  | Government to Clients                                                                                |
+| **Service Availability** | Monday–Friday, 8:00 AM – 5:00 PM (except on Libreng Serbisyo schedules and holidays)                 |
+
+#### Checklist of Requirements
+
+| Requirements                  | Where to Secure            |
+| ----------------------------- | -------------------------- |
+| Personal Appearance           | Client                     |
+| Referral form (if applicable) | Health Centers/ Physicians |
+
+#### Process of Availing the Service
+
+| Client Steps            | Agency Actions                                  | Fees | Processing Time | Person Responsible |
+| ----------------------- | ----------------------------------------------- | ---- | --------------- | ------------------ |
+| Register in logbook     | Provide queue number and record vital signs     | None | 5 minutes       | Dental Aide        |
+| Checking of vital signs | Take vital signs                                | None | 2 minutes       | Dental Aide        |
+| Undergo examination     | Conduct dental examination                      | None | 5 minutes       | Dentist            |
+| Receive treatment       | Perform dental procedure and prescribe medicine | None | 30 minutes      | Dentist            |
+| **Total:**              |                                                 |      | **42 minutes**  |                    |
+
+_Source: Lapu-Lapu City Citizen's Charter — [City Health Office](https://lapulapucitygov.ph/citizen-charter) (choose City Health Office on the city's charter page). Staff names and fees may have changed since publication; confirm with the office._
 
 ---
 
 ## Contact Information
 
-- **Office**: City Health Office – Dental Section
+- **Office**: City Health Office – Dental Unit
 - **Address**: Lapu-Lapu City Hall Compound, Lapu-Lapu City
-- **Phone**: [To be provided]
-- **Email**: [To be provided]
-- **Hours**: Monday–Friday, 8:00 AM – 5:00 PM (except holidays)
-- **Facebook**: [Official page if available]
+- **Hours**: Monday to Friday, 8:00 AM – 5:00 PM (except holidays and Libreng Serbisyo schedules)
 
 ---
 
 ## Frequently Asked Questions
 
-**Q: How much is a tooth extraction?**
-A: Php 100 per tooth.
+**Q: How much does a tooth extraction or filling cost?**
+A: The city's 2026 charter lists no fees for dental services. If you are asked to pay, ask for an official receipt.
 
-**Q: Is cleaning available?**
-A: Yes, oral prophylaxis (cleaning) costs Php 200 per tooth.
-
-**Q: Are there free dental services?**
-A: Yes, fluoride treatment and dental kits are provided free at Day Care Centers.
+**Q: Is the dental unit open every weekday?**
+A: It closes on holidays and on days when the team is out on a Libreng Serbisyo schedule. Check with the City Health Office before you go.
 
 ---
 
 ## Related Services
 
-- [Get free check-ups and consultations](/get-free-check-ups-and-consultations)
-- [Claim free medicines with a prescription](/claim-free-medicines-with-a-prescription)
-- [Vaccinate your child for free](/vaccinate-your-child-for-free)
+- [Get free check-ups and consultations](/services/health-services/get-free-check-ups-and-consultations)
+- [Claim free medicines with a prescription](/services/health-services/claim-free-medicines-with-a-prescription)
+- [Vaccinate your child for free](/services/health-services/vaccinate-your-child-for-free)
+- [City Health Office](/government/departments/city-health-office)

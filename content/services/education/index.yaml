@@ -33,3 +33,7 @@ pages:
   - name: 'Get a Lapu-Lapu City Library card'
     slug: 'get-a-lapu-lapu-city-library-card'
     description: 'Free library membership for all Lapu-Lapu City residents. Bring a government-issued ID showing your address. Late returns: ₱5 per day. Mon–Fri, 8:00am–5:00pm (except holidays).'
+
+  - name: 'Use free computers, internet and printing at the City eLibrary'
+    slug: 'use-free-computers-and-printing-at-the-city-elibrary'
+    description: 'For students, job seekers and residents, at the Hoops Dome in Gun-ob. Bring a student or government ID. Free. Mon–Fri, 8:00am–12:00 midnight.'

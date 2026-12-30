@@ -2,6 +2,8 @@
 
 Residents who show symptoms of COVID-19, pregnant women, and patients with certain health conditions can get free COVID-19 testing at the City Health Office.
 
+> **Check before you go.** This service is not in the City Health Office's 2026 Citizen's Charter, so it may have changed or stopped. The details below are from earlier information. Confirm them with the City Health Office.
+
 ---
 
 ## What You Need to Know
@@ -52,10 +54,7 @@ Residents who show symptoms of COVID-19, pregnant women, and patients with certa
 
 - **Office**: City Health Office – COVID-19 Testing Section
 - **Address**: Lapu-Lapu City Hall Compound, Lapu-Lapu City
-- **Phone**: [To be provided]
-- **Email**: [To be provided]
 - **Hours**: Monday–Friday, 8:00 AM – 10:00 AM (except holidays)
-- **Facebook**: [Official page if available]
 
 ---
 

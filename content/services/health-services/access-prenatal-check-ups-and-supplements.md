@@ -1,73 +1,105 @@
 # Access prenatal check-ups and supplements — Lapu-Lapu City
 
-Pregnant women in Lapu-Lapu City can visit their local health center for free prenatal check-ups. Services include physical examinations, health education, and free vitamins and supplements to support a healthy pregnancy.
+Pregnant women and breastfeeding mothers in Lapu-Lapu City can get free check-ups, vaccines, counseling and supplements at their local health center.
 
 ---
 
 ## What You Need to Know
 
-| Information         | Details                                                                                                                |
-| ------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| **Where**           | Barangay Health Centers in Lapu-Lapu City                                                                              |
-| **When**            | Every Tuesday, 8:00 AM – 1:00 PM (except holidays, schedule may vary per health center)                                |
-| **Requirements**    | Mother and Child Booklet & Home-Based Mother Record (HBMR). First-time clients will be provided with an HBMR.          |
-| **Cost**            | Free (supplements provided: Tetanus Toxoid Vaccine, Ferrous Sulfate with folic acid, Multivitamins, Calcium Carbonate) |
-| **Processing Time** | 20–30 minutes depending on examination and education session                                                           |
+| Information         | Details                                            |
+| ------------------- | -------------------------------------------------- |
+| **Where**           | Health centers in Lapu-Lapu City                   |
+| **When**            | Every Tuesday, 8:00 AM – 1:00 PM (except holidays) |
+| **Requirements**    | Mother and Child Booklet, from the health center   |
+| **Cost**            | Free                                               |
+| **Processing Time** | About 30 minutes                                   |
 
 ---
 
 ## How to Apply
 
-1. **Go to your local health center on the scheduled day**
-   - Provide the details needed for your Home-Based Mother Record (HBMR).
+### Step 1: Give your information
 
-2. **Undergo physical examination**
-   - Health staff will take your vital signs and conduct a check-up.
+- Staff fill out or get your Home-Based Mother's Record (about 3 minutes).
 
-3. **Receive prenatal education and supplements**
-   - You will be given guidance on maternal care and receive free vitamins and minerals.
+### Step 2: Get a queue number
+
+- A barangay health worker takes your vital signs (about 2 minutes).
+
+### Step 3: Have your prenatal check-up
+
+- A nurse or midwife examines you and gives you any vaccine you need (about 10 minutes).
+
+### Step 4: Get advice and supplements
+
+- You get counseling, supplements and the date of your next visit (about 15 minutes).
 
 ---
 
 ## Requirements
 
-### Documents You Need to Bring
+### Documents Needed
 
-- [ ] Mother and Child Booklet
-- [ ] Home-Based Mother Record (HBMR) (first-timers will be provided HBMR by the midwife on duty)
+- [ ] Mother and Child Booklet - health center
 
-### Who Can Apply
+### Eligibility
 
-- Pregnant women residing in Lapu-Lapu City
+- Expectant and breastfeeding mothers of Lapu-Lapu City
+
+---
+
+## Official Citizen's Charter
+
+### Maternal Care Services
+
+|                          |                                                                                                                                                                     |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Who May Avail**        | Expectant mothers and lactating women of Lapu-Lapu City who wants to avail extensive program including prenatal, postpartum care and expanded immunization services |
+| **Office/Division**      | Health Centers                                                                                                                                                      |
+| **Classification**       | Simple                                                                                                                                                              |
+| **Type of Transaction**  | Government to Clients                                                                                                                                               |
+| **Service Availability** | Tuesday, 8:00 AM – 1:00 PM (except holidays)                                                                                                                        |
+
+#### Checklist of Requirements
+
+| Requirements             | Where to Secure |
+| ------------------------ | --------------- |
+| Mother and Child Booklet | Health Center   |
+
+#### Process of Availing the Service
+
+| Client Steps                                    | Agency Actions                                                                             | Fees | Processing Time | Person Responsible            |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------ | ---- | --------------- | ----------------------------- |
+| Provide requested information                   | Fill out Home-Based Mother Record Demographics and retrieve mother's record                | None | 3 minutes       | Barangay Health Worker        |
+| Acquire queue card number and wait to be called | Get Vitals Signs                                                                           | None | 2 minutes       | Barangay Health Worker        |
+| Ready for Prenatal Examination                  | Perform a thorough prenatal examination and provide needed immunization for pregnant women | None | 10 minutes      | Public Health Nurse/Midwife   |
+| Receive counseling                              | Provide counselling, supplements and remind for the next scheduled visit                   | None | 15 minutes      | Midwife / Public Health Nurse |
+| **Total:**                                      |                                                                                            |      | **30 minutes**  |                               |
+
+_Source: Lapu-Lapu City Citizen's Charter — [City Health Office](https://lapulapucitygov.ph/citizen-charter) (choose City Health Office on the city's charter page). Staff names and fees may have changed since publication; confirm with the office._
 
 ---
 
 ## Contact Information
 
-- **Office**: Barangay Health Centers under the City Health Office
-- **Address**: [Nearest Health Center – varies by barangay]
-- **Phone**: [To be provided by each health center]
-- **Email**: [To be provided]
-- **Hours**: Tuesday, 8:00 AM – 1:00 PM (except holidays)
-- **Facebook**: [Official page if available]
+- **Office**: Your barangay health center, under the City Health Office
+- **Hours**: Every Tuesday, 8:00 AM – 1:00 PM (except holidays)
 
 ---
 
 ## Frequently Asked Questions
 
-**Q: What supplements are given for free?**
-A: Pregnant women receive Tetanus Toxoid Vaccine, Ferrous Sulfate with folic acid, Multivitamins, and Calcium Carbonate.
+**Q: Which supplements can I get?**
+A: Health centers have given ferrous sulfate with folic acid, multivitamins and calcium carbonate. Ask your midwife what is available.
 
-**Q: How often should I visit the health center?**
-A: Regular check-ups are recommended based on your pregnancy stage. Health staff will guide you on the schedule.
-
-**Q: Can non-residents avail the service?**
-A: The program is for residents of Lapu-Lapu City only.
+**Q: Can I go after I give birth?**
+A: Yes. The service also covers postpartum care and breastfeeding mothers.
 
 ---
 
 ## Related Services
 
-- [Vaccinate your child for free](/vaccinate-your-child-for-free)
-- [Get free check-ups and consultations](/get-free-check-ups-and-consultations)
-- [Claim free medicines with a prescription](/claim-free-medicines-with-a-prescription)
+- [Vaccinate your child for free](/services/health-services/vaccinate-your-child-for-free)
+- [Get free check-ups and consultations](/services/health-services/get-free-check-ups-and-consultations)
+- [Get counseling and services for family planning](/services/health-services/get-counseling-and-services-for-family-planning)
+- [City Health Office](/government/departments/city-health-office)

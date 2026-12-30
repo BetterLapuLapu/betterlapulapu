@@ -22,6 +22,8 @@ You can rent the Hoops Dome, Court 1, or the Olango Hoops Dome, Gymnasium and Mi
 | **Court 1**                                         | 3 working days before | 3 days          | Assessed and paid at the City Treasurer's Office                                                          | Staff notify the Sports Commission officer-in-charge of your request.                                                                                                                                                                                                 |
 | **Olango Hoops Dome, Gymnasium and Mini-City Hall** | 3 working days before | 3 days          | Assessed and paid at the City Treasurer's Office                                                          | Staff check availability with the city's Olango focal person.                                                                                                                                                                                                         |
 
+**Hoops Dome LED wall:** The city's Information Technology Office runs it. After you get your permit, submit it to the [IT Extension Office](/government/departments/information-technology-office) and say that you want to use the LED wall.
+
 **Barangay halls:** The Citizen's Charter covers only the city venues above. To use a barangay hall or barangay facility, ask your barangay office.
 
 ---
