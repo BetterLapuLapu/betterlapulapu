@@ -51,9 +51,6 @@ categories:
         slug: 'about-the-data'
   - category: 'Transparency Documents'
     slug: 'transparency-documents'
-    description: 'Access Freedom of Information releases and transparency documents for local government accountability.'
-    summary: 'Freedom of Information releases and documents.'
+    description: 'Public records that name Lapu-Lapu City: contracts the City awarded, national public works, national budget lines, and the foreign loan for the fourth Cebu-Mactan bridge.'
+    summary: 'Contracts, public works and national budget records.'
     icon: 'FileText'
-    subcategories:
-      - name: 'Transparency Documents'
-        slug: 'transparency-documents'

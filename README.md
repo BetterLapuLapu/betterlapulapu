@@ -285,6 +285,7 @@ This project is licensed under the Creative Commons Zero (CC0) License - see the
 
 - Built with [React](https://reactjs.org/)
 - Styled with [Tailwind CSS v4](https://tailwindcss.com/)
+- Transparency Documents records (`/government/transparency-documents`) from the BetterGov.ph [Transparency Dashboard](https://transparency.bettergov.ph); see [`src/data/transparency/README.md`](src/data/transparency/README.md)
 - UI components by [@bettergov/kapwa](https://github.com/bettergov/kapwa)
 - Icons by [Lucide React](https://lucide.dev/)
 - Content management with [YAML](https://yaml.org/)

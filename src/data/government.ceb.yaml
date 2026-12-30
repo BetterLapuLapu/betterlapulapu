@@ -50,8 +50,5 @@ categories:
 
   - slug: 'transparency-documents'
     category: 'Mga Dokumento sa Transparency'
-    description: 'Tan-awa ang mga Freedom of Information release ug mga dokumento sa transparency para sa pagkamay-tulubagon sa lokal nga gobyerno.'
-    summary: 'Mga Freedom of Information release ug dokumento.'
-    subcategories:
-      - slug: 'transparency-documents'
-        name: 'Mga Dokumento sa Transparency'
+    description: 'Mga pampublikong rekord nga naghisgot sa Lapu-Lapu City: mga kontrata nga gihatag sa Siyudad, nasudnong mga proyekto sa imprastraktura, mga linya sa nasudnong budget, ug ang utang sa gawas sa nasud para sa ikaupat nga taytayan sa Cebu-Mactan.'
+    summary: 'Mga rekord sa kontrata, imprastraktura ug nasudnong budget.'
