@@ -60,6 +60,32 @@ async function main() {
     const page = await graph(`${pageId}?fields=name`);
     await graph(`${pageId}/posts?fields=message&limit=1`);
     console.log(`Signed in to ${page.name}. This doesn't test posting itself.`);
+    // What kind of token it is and what it may do; never the token itself
+    const me = await graph('me?fields=id');
+    console.log(
+      me.id === pageId
+        ? 'Token type: Page (right)'
+        : 'Token type: not this Page (wrong: use the Page token)'
+    );
+    try {
+      const { data } = await graph(`debug_token?input_token=${token}`);
+      const scopes = data.scopes || [];
+      for (const scope of [
+        'pages_show_list',
+        'pages_read_engagement',
+        'pages_manage_posts',
+        'pages_manage_engagement',
+      ]) {
+        console.log(`${scopes.includes(scope) ? 'yes' : 'MISSING'}  ${scope}`);
+      }
+      console.log(
+        data.expires_at
+          ? `Expires ${new Date(data.expires_at * 1000).toISOString()}`
+          : 'Does not expire'
+      );
+    } catch {
+      console.log("Facebook didn't say which permissions the token has.");
+    }
     return;
   }
   if (!post) throw new Error('Name the folder that holds post.json');
