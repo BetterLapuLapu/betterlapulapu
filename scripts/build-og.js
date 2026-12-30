@@ -88,6 +88,11 @@ function collectPages() {
       title: locale.common.accessibility,
       description: say(locale.accessibility.seoDescription),
     },
+    {
+      path: '/privacy',
+      title: locale.common.privacy,
+      description: say(locale.privacy.seoDescription),
+    },
   ];
 
   const { sections } = collectContent();

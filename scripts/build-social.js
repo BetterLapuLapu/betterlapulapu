@@ -5,10 +5,12 @@
  *   npm run social -- path/to/post.yaml [--out out/social] [--formats square,story]
  *
  * A spec is one post, or `posts:` with several. Each post picks a template
- * (announcement, stat, list, event), a theme (blue, light, alert) and the
+ * (announcement, stat, list, event, or the full designs poster, sign and
+ * receipt from social/designs.js), a theme (blue, light, alert) and the
  * formats to render (square, portrait, story, landscape). For every post it
  * writes <out>/<slug>/<format>.png and <out>/<slug>/post.md with the caption,
- * alt text and link to paste alongside the image.
+ * alt text and link to paste alongside the image. With --strict, a warning
+ * fails the run.
  *
  * Text that is too long to fit is shrunk, then cut short with an ellipsis,
  * and the script prints a warning naming the field.
@@ -33,6 +35,7 @@ import {
   renderPng,
   sun,
 } from './lib/brand.js';
+import { DESIGNS, renderDesign } from './social/designs.js';
 
 // ---------------------------------------------------------------------------
 // Formats and themes
@@ -118,6 +121,7 @@ const TEMPLATES = {
   stat: { required: ['value', 'headline'] },
   list: { required: ['headline', 'items'] },
   event: { required: ['headline', 'date'] },
+  ...DESIGNS,
 };
 
 const DEFAULT_FORMATS = ['square', 'portrait', 'story'];
@@ -561,6 +565,7 @@ const templates = {
 // The frame: background, sun, header and footer around a template
 
 async function renderPost(post, format, warn) {
+  if (DESIGNS[post.template]) return renderDesign(post, { lucideIcon, warn });
   const fmt = FORMATS[format];
   const theme = THEMES[post.theme || 'blue'];
   const s = fmt.scale;
@@ -685,6 +690,9 @@ function validate(post, index) {
       );
     }
   }
+  if (DESIGNS[post.template] && post.formats?.some(f => f !== 'portrait')) {
+    errors.push(`the ${post.template} template only comes in portrait`);
+  }
   if (!post.alt) errors.push('needs alt text ("alt") for screen reader users');
   return errors.map(error => `${name}: ${error}`);
 }
@@ -725,6 +733,7 @@ function parseArgs(argv) {
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === '--out') args.out = path.resolve(argv[++i]);
     else if (argv[i] === '--formats') args.formats = argv[++i].split(',');
+    else if (argv[i] === '--strict') args.strict = true;
     else args.specs.push(argv[i]);
   }
   return args;
@@ -759,7 +768,10 @@ async function main() {
       console.warn(`⚠️  ${post.slug} ${message}`);
     };
     const files = [];
-    for (const format of args.formats || post.formats || DEFAULT_FORMATS) {
+    const formats = DESIGNS[post.template]
+      ? ['portrait']
+      : args.formats || post.formats || DEFAULT_FORMATS;
+    for (const format of formats) {
       if (!FORMATS[format]) throw new Error(`Unknown format "${format}"`);
       const file = path.join(dir, `${format}.png`);
       fs.writeFileSync(file, await renderPost(post, format, warn));
@@ -772,7 +784,10 @@ async function main() {
     fs.writeFileSync(path.join(dir, 'post.md'), postFile(post, files));
     console.log(`✅ ${post.slug}: ${files.map(f => f.file).join(', ')}`);
   }
-  if (warnings) console.warn(`${warnings} warning(s) above`);
+  if (warnings) {
+    console.warn(`${warnings} warning(s) above`);
+    if (args.strict) process.exit(1);
+  }
 }
 
 main().catch(error => {

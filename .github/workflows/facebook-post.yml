@@ -1,0 +1,90 @@
+name: Facebook post
+
+# Publishes the day's post from social/queue/ on the BetterLapuLapu Page, with
+# no approval step: whatever is on main goes out on its date. Setup is in
+# social/README.md.
+on:
+  schedule:
+    # 5:23 PM in the Philippines. GitHub can start late.
+    - cron: '23 9 * * *'
+  pull_request:
+    paths: ['social/**', 'scripts/**', 'package-lock.json']
+  workflow_dispatch:
+    inputs:
+      check:
+        description: Only test the Facebook sign-in
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: facebook-post-${{ github.ref }}
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      dir: ${{ steps.today.outputs.dir }}
+    env:
+      VITE_WEBSITE_URL: https://www.betterlapulapu.org
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Check the whole queue
+        if: github.event_name == 'pull_request'
+        run: npm run social:check
+      - name: Make today's post
+        id: today
+        if: github.event_name != 'pull_request'
+        run: npm run social:today
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'pull_request' || steps.today.outputs.dir
+        with:
+          name: post
+          path: out/queue
+
+  publish:
+    needs: render
+    if: >-
+      github.event_name != 'pull_request' && github.ref == 'refs/heads/main' &&
+      (needs.render.outputs.dir || inputs.check)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    # Holds the token. Limit this environment to the main branch.
+    environment: facebook
+    env:
+      FACEBOOK_PAGE_ID: ${{ vars.FACEBOOK_PAGE_ID }}
+      FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        if: needs.render.outputs.dir
+        with:
+          name: post
+          path: out/queue
+      - name: Publish
+        env:
+          CHECK: ${{ inputs.check }}
+          DIR: ${{ needs.render.outputs.dir }}
+        run: |
+          if [ -z "$FACEBOOK_PAGE_TOKEN" ]; then
+            echo "::notice::FACEBOOK_PAGE_TOKEN is not set, so nothing was posted."
+          elif [ "$CHECK" = true ]; then
+            node scripts/post-facebook.js --check
+          else
+            node scripts/post-facebook.js "$DIR"
+          fi
