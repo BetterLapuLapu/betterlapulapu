@@ -9,22 +9,26 @@
  */
 import { UserRound } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import StatCard from '../reports/StatCard';
 import { Heading } from '../ui/Heading';
 import SummaryList from '../ui/SummaryList';
 import { Text } from '../ui/Text';
 import { BUDGET_PATH } from '../../lib/budget/config';
 import { useBudgetPortal } from '../../lib/budget/context';
-import { count, php, phpDelta, phpFull, plural } from '../../lib/budget/format';
-import type { QueryReport, ScopedProject } from '../../lib/budget/scope';
+import { php, plural } from '../../lib/budget/format';
+import { FINAL_GROUPS, GROUP_LABELS } from '../../lib/budget/groups';
 import {
-  BRIDGE_GROUPS,
-  type DistrictCard,
-  type DistrictOffice,
-  type Envelope,
+  printedOffice,
+  type QueryReport,
+  type ScopedProject,
+} from '../../lib/budget/scope';
+import type {
+  DistrictCard,
+  DistrictOffice,
+  Envelope,
 } from '../../lib/budget/types';
 import { cn } from '../../lib/utils';
 import { Await, External, StatusDot, Tag } from './Bits';
+import StageCards from './StageCards';
 
 interface DistrictRow {
   id: string;
@@ -82,12 +86,7 @@ function buildOffices(
 
   const offices = [...officeById.values()].map((office): OfficeView => {
     const query = queryByOffice.get(office.id) ?? null;
-    const printed =
-      query?.label ??
-      office.years?.find(
-        y => y.fy === 2027 && y.stage === 'hgab3' && y.matched_label
-      )?.matched_label ??
-      office.name;
+    const printed = query?.label ?? printedOffice(office);
     const labels = new Map(
       office.co_served_districts.map(d => [d.id, d.label])
     );
@@ -180,8 +179,8 @@ function Offices({
         </Text>
       )}
       <Text size="sm" className="mt-[15px] max-w-[760px] text-ink-secondary">
-        Office figures are its named projects in the 2027 NEP and the House
-        bill, compared, never added.
+        Office figures are its named projects in each version of the 2027
+        budget, compared, never added.
         {residualTerm && (
           <>
             {' '}
@@ -197,23 +196,13 @@ function Offices({
 }
 
 function Office({ view }: { view: OfficeView }) {
-  const { config } = useBudgetPortal();
+  const { config, ledgers } = useBudgetPortal();
   const { office, printed, query, lines, districts } = view;
-  const f = office.fy2027;
   const wholeNep =
     office.years?.find(y => y.fy === 2027 && y.stage === 'nep')?.php ?? null;
-  const change =
-    f && f.nep_php != null && f.hgab3_php != null
-      ? f.hgab3_php - f.nep_php
-      : null;
   // The project list, narrowed to this office's lines (and a status).
   const filter = (status?: string) =>
     `${BUDGET_PATH}?office=${encodeURIComponent(printed)}${status ? `&status=${status}` : ''}#projects`;
-  const groups = f
-    ? BRIDGE_GROUPS.map(g => f.bridge.groups[g]).filter(c => c && c.rows > 0)
-    : [];
-  const unconfirmed = f?.annotations?.unconfirmed_rows ?? 0;
-  const held = f?.office_change?.rows ?? 0;
   const own = new Set(config.scope.districts ?? []);
   const headingId = `office-${office.id.replace(/[^a-z0-9-]/gi, '-')}`;
   const shared = office.tier === 'B';
@@ -253,94 +242,58 @@ function Office({ view }: { view: OfficeView }) {
         )}
       </div>
 
-      <div className="mb-[30px] grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:gap-4 lg:grid-cols-4 tablet:mb-[40px]">
-        <Link
-          to={filter()}
-          className="link-plain row-span-3 grid grid-rows-subgrid gap-y-[5px] border-t-[5px] border-t-primary-600 bg-surface px-[15px] pt-2.5 pb-[15px] text-ink tablet:px-5 tablet:pb-5"
-        >
-          <span className="type-body">Listed on this page</span>
-          <span className="type-xl tabular-nums">{count(lines)}</span>
-          <span className="type-small text-link underline">
-            See {lines === 1 ? 'it' : 'them'} in the list
-          </span>
-        </Link>
-        <StatCard
-          label="NEP"
-          value={php(f?.nep_php)}
-          subtext={f ? plural(f.nep_records, 'named project') : undefined}
-          tone="neutral"
-          title={phpFull(f?.nep_php)}
-        />
-        <StatCard
-          label="House bill"
-          value={php(f?.hgab3_php)}
-          subtext={f ? plural(f.hgab3_records, 'named project') : undefined}
-          tone="primary"
-          title={phpFull(f?.hgab3_php)}
-        />
-        <StatCard
-          label="Change"
-          value={phpDelta(change)}
-          subtext="House bill against the NEP"
-          tone={change != null && change < 0 ? 'expense' : 'income'}
-          title={change != null ? phpFull(change) : undefined}
-        />
-      </div>
-
-      {groups.length > 0 && (
-        <>
-          <h4 className="type-m mb-[15px] tablet:mb-[20px]">
-            What the House bill did to the office’s projects
-          </h4>
-          <div className="max-w-[760px]">
-            <SummaryList
-              rows={groups.map(c => ({
-                key: c.label,
-                label: (
-                  <span className="inline-flex items-center gap-2.5">
-                    <StatusDot group={c.group} />
-                    {c.label}
-                  </span>
-                ),
-                // These counts are the whole office's: link them only when all
-                // of its lines are listed here.
-                value: query ? (
-                  <Link to={filter(c.group)} className="link">
-                    {plural(c.rows, 'project')}
-                  </Link>
-                ) : (
-                  plural(c.rows, 'project')
-                ),
-              }))}
-            />
-          </div>
-          <Text size="sm" className="max-w-[760px] text-ink-secondary">
-            Counts are for the whole office, not only the projects listed here.
-            {wholeNep != null && (
-              <> The whole office in the NEP: {php(wholeNep)}.</>
-            )}
-            {unconfirmed > 0 && (
-              <>
-                {' '}
-                Includes{' '}
-                {plural(
-                  unconfirmed,
-                  'unconfirmed match',
-                  'unconfirmed matches'
-                )}{' '}
-                ({php(f?.annotations?.unconfirmed_php)}).
-              </>
-            )}
-            {held > 0 && (
-              <>
-                {' '}
-                {plural(held, 'project')} whose two versions name different
-                offices {held === 1 ? 'is' : 'are'} not in these figures.
-              </>
-            )}
-          </Text>
-        </>
+      {lines > 0 && (
+        <p className="type-body mb-[20px]">
+          <Link to={filter()} className="link">
+            See its {plural(lines, 'project')} listed on this page
+          </Link>
+        </p>
       )}
+
+      <Await state={ledgers} what="the office’s figures">
+        {byOffice => {
+          const ledger = byOffice.get(printed);
+          if (!ledger?.totals.nep.rows && !ledger?.totals.bicam.rows)
+            return null;
+          return (
+            <>
+              <StageCards totals={ledger.totals} unit="named project" />
+              <h4 className="type-m mt-[30px] mb-[15px] tablet:mt-[40px] tablet:mb-[20px]">
+                What Congress did to the office’s projects
+              </h4>
+              <div className="max-w-[760px]">
+                <SummaryList
+                  rows={FINAL_GROUPS.filter(g => ledger.groups[g]).map(g => ({
+                    key: GROUP_LABELS[g],
+                    label: (
+                      <span className="inline-flex items-center gap-2.5">
+                        <StatusDot group={g} />
+                        {GROUP_LABELS[g]}
+                      </span>
+                    ),
+                    // These counts are the whole office's: link them only when
+                    // all of its lines are listed here.
+                    value: query ? (
+                      <Link to={filter(g)} className="link">
+                        {plural(ledger.groups[g], 'project')}
+                      </Link>
+                    ) : (
+                      plural(ledger.groups[g], 'project')
+                    ),
+                  }))}
+                />
+              </div>
+              <Text size="sm" className="max-w-[760px] text-ink-secondary">
+                Counts are for the whole office, not only the projects listed
+                here.
+                {wholeNep != null && (
+                  <> The whole office in the NEP: {php(wholeNep)}.</>
+                )}
+              </Text>
+            </>
+          );
+        }}
+      </Await>
 
       <h4 className="type-m mt-[30px] mb-[15px] tablet:mt-[40px] tablet:mb-[20px]">
         {districts.length === 1

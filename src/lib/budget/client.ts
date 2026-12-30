@@ -9,9 +9,12 @@
  */
 import type { DatasetKey } from './config';
 import type {
+  BicamDepartment,
+  BicamRow,
   DistrictCard,
   DistrictList,
   Envelope,
+  Meta,
   Overview,
   ProjectDetail,
   ProjectList,
@@ -51,11 +54,18 @@ export interface Client {
   project(dataset: DatasetKey, id: string): Promise<Envelope<ProjectDetail>>;
   district(id: string): Promise<Envelope<DistrictCard>>;
   districts(params?: Params): Promise<Envelope<DistrictList>>;
+  /** Every line and project of a department whose text contains `q`. */
+  bicamRows(
+    department: string,
+    q: string
+  ): Promise<{ meta: Meta; rows: BicamRow[]; api: string }>;
   /** Absolute URL for an API path, for "see the data" links. */
   href(path: string, params?: Params): string;
 }
 
 const ROOT = '/api/v1/hgab/2027';
+const BICAM_ROOT = '/api/v1/bicam/2027';
+const BICAM_PAGE_SIZE = 1000;
 
 export function createClient(base: string): Client {
   const host = base.replace(/\/+$/, '');
@@ -127,12 +137,31 @@ export function createClient(base: string): Client {
     };
   }
 
+  async function bicamRows(department: string, q: string) {
+    const path = `${BICAM_ROOT}/departments/${department}`;
+    const rows: BicamRow[] = [];
+    let meta: Meta | null = null;
+    let cursor: string | undefined;
+    do {
+      const page = (await get<BicamDepartment>(path, {
+        q,
+        limit: BICAM_PAGE_SIZE,
+        cursor,
+      })) as Envelope<BicamDepartment> & { next_cursor?: string | null };
+      meta ??= page.meta;
+      rows.push(...page.data.rows);
+      cursor = page.next_cursor ?? undefined;
+    } while (cursor);
+    return { meta, rows, api: href(path, { q }) };
+  }
+
   return {
     base: host,
     get,
     href,
     overview: () => get<Overview>(''),
     allProjects,
+    bicamRows,
     project: (dataset, id) =>
       get<ProjectDetail>(
         `/datasets/${dataset}/projects/${encodeURIComponent(id)}`

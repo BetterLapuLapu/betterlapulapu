@@ -39,6 +39,9 @@ const budget = (
   </Suspense>
 );
 
+// Records about the City from the BetterGov.ph Transparency Dashboard.
+const Transparency = lazy(() => import('./pages/transparency/Transparency'));
+
 function App() {
   const { t } = useTranslation();
 
@@ -85,6 +88,14 @@ function App() {
                   />
                   <Route path="about-the-data" element={<BudgetAbout />} />
                 </Route>
+                <Route
+                  path="/government/transparency-documents"
+                  element={
+                    <Suspense fallback={<div className="min-h-screen" />}>
+                      <Transparency />
+                    </Suspense>
+                  }
+                />
                 <Route path="/government/:category" element={<Government />} />
                 <Route path="/government" element={<Government />} />
                 <Route

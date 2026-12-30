@@ -1,7 +1,7 @@
 import { createContext, useContext } from 'react';
 import type { Client } from './client';
 import type { PortalConfig } from './config';
-import type { ScopeResult } from './scope';
+import type { OfficeLedger, ScopeResult } from './scope';
 import type { DistrictCard, Envelope, Overview } from './types';
 
 export type Async<T> =
@@ -15,6 +15,8 @@ export interface PortalState {
   overview: Async<Envelope<Overview>>;
   scope: Async<ScopeResult>;
   districts: Async<Envelope<DistrictCard>[]>;
+  /** Each serving DPWH office's four versions, by its printed name. */
+  ledgers: Async<Map<string, OfficeLedger>>;
   retry(): void;
 }
 

@@ -11,7 +11,7 @@ A modern, multilingual, and accessible website template designed specifically fo
 - **🎨 Customizable**: Easy theming and branding customization
 - **⚡ Fast Performance**: Built with Vite for optimal loading speeds
 - **🔍 SEO Optimized**: Built-in SEO with react-helmet, meta tags, and Open Graph support
-- **💰 Budget Transparency**: FY 2027 national budget projects for the City (`/government/budget-projects`), adapted from the BetterGov.ph [Transparency Portal](https://github.com/bettergovph/transparency-portal)
+- **💰 Budget Transparency**: FY 2027 national budget projects and schools money for the City, compared across the NEP, House, Senate and bicam versions (`/government/budget-projects`), adapted from the BetterGov.ph [Transparency Portal](https://github.com/bettergovph/transparency-portal)
 
 ## 🚀 Quick Start
 
@@ -285,6 +285,7 @@ This project is licensed under the Creative Commons Zero (CC0) License - see the
 
 - Built with [React](https://reactjs.org/)
 - Styled with [Tailwind CSS v4](https://tailwindcss.com/)
+- Transparency Documents records (`/government/transparency-documents`) from the BetterGov.ph [Transparency Dashboard](https://transparency.bettergov.ph); see [`src/data/transparency/README.md`](src/data/transparency/README.md)
 - UI components by [@bettergov/kapwa](https://github.com/bettergov/kapwa)
 - Icons by [Lucide React](https://lucide.dev/)
 - Content management with [YAML](https://yaml.org/)

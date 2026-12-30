@@ -204,7 +204,7 @@ function Overview({
         />
       </div>
 
-      {/* The national budget is still a bill: linked here, not counted with
+      {/* The national budget awaits the President's signature: linked here, not counted with
           the City's own reports. */}
       <div className="max-w-[640px]">
         <RelatedLinks
@@ -213,7 +213,7 @@ function Overview({
             {
               label: BUDGET_TITLE,
               href: BUDGET_PATH,
-              note: '— projects naming the City in the proposed 2027 national budget (the NEP and the House bill). Not yet law.',
+              note: '— what the 2027 national budget ratified by Congress holds for the City, compared across the NEP, House, Senate and bicam versions. Not yet signed into law.',
             },
           ]}
         />

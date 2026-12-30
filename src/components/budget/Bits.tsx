@@ -2,12 +2,16 @@ import { AlertTriangle, ExternalLink } from 'lucide-react';
 import type { ReactNode } from 'react';
 import NotificationBanner from '../ui/NotificationBanner';
 import { useBudgetPortal, type Async } from '../../lib/budget/context';
-import { GROUP_DOT } from '../../lib/budget/groups';
+import {
+  GROUP_DOT,
+  GROUP_LABELS,
+  type FinalGroup,
+} from '../../lib/budget/groups';
 import type { Reason } from '../../lib/budget/scope';
-import type { BridgeGroup, Disclaimer } from '../../lib/budget/types';
+import type { Disclaimer } from '../../lib/budget/types';
 import { cn } from '../../lib/utils';
 
-export function StatusDot({ group }: { group: BridgeGroup }) {
+export function StatusDot({ group }: { group: FinalGroup }) {
   return (
     <span
       aria-hidden="true"
@@ -43,26 +47,24 @@ export function Tag({
   );
 }
 
-/** The plain status, as the API words it, with the group's colour. */
+/** What became of the project since the NEP, with the group's colour. */
 export function StatusChip({
   group,
-  label,
   held,
 }: {
-  group: BridgeGroup;
-  label: string;
+  group: FinalGroup;
   held?: boolean;
 }) {
   return (
     <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1">
       <span className="inline-flex items-center gap-2">
         <StatusDot group={group} />
-        {label}
+        {GROUP_LABELS[group]}
       </span>
       {held && (
         <Tag
           tone="warn"
-          title="Unconfirmed match: the pairing is fuzzy or ambiguous."
+          title="Unconfirmed match: the NEP and House lines were paired on a similar name."
         >
           unconfirmed match
         </Tag>
@@ -100,9 +102,11 @@ export function Disclaimers({
   notice,
 }: {
   items: Disclaimer[];
-  notice?: string;
+  /** The notices the API sends with its data, verbatim. */
+  notice?: string | (string | undefined)[];
 }) {
-  if (!items.length && !notice) return null;
+  const notices = [notice].flat().filter(Boolean);
+  if (!items.length && !notices.length) return null;
   return (
     <aside
       aria-label="Disclaimers"
@@ -121,7 +125,9 @@ export function Disclaimers({
             <External href={d.restrictions_url ?? d.url}>Read more</External>
           </p>
         ))}
-        {notice && <p>{notice}</p>}
+        {notices.map(n => (
+          <p key={n}>{n}</p>
+        ))}
       </div>
     </aside>
   );

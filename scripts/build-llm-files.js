@@ -35,11 +35,15 @@ const governmentName = env.VITE_GOVERNMENT_NAME || 'Local Government';
 
 /**
  * Government categories rendered by their own pages rather than markdown:
- * Reports and Statistics (src/pages/reports) and FY 2027 Budget Projects
- * (src/pages/budget). Their sub-pages are listed as subcategories in
+ * Reports and Statistics (src/pages/reports), FY 2027 Budget Projects
+ * (src/pages/budget) and Transparency Documents (src/pages/transparency). Their sub-pages are listed as subcategories in
  * src/data/government.yaml.
  */
-const DASHBOARD_CATEGORIES = ['reports-and-statistics', 'budget-projects'];
+const DASHBOARD_CATEGORIES = [
+  'reports-and-statistics',
+  'budget-projects',
+  'transparency-documents',
+];
 
 /** Every dashboard route: each dashboard and its sub-pages. */
 function governmentDashboardRoutes() {

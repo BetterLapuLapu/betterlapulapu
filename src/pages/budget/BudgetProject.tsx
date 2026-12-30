@@ -13,6 +13,7 @@ import {
 } from '../../components/budget/Bits';
 import BudgetShell from '../../components/budget/BudgetShell';
 import {
+  BILL_STAGE,
   BUDGET_PATH,
   BUDGET_TITLE,
   DATASET_KEYS,
@@ -21,20 +22,18 @@ import {
 import { ApiError } from '../../lib/budget/client';
 import { useBudgetPortal, type Async } from '../../lib/budget/context';
 import { phpDelta, phpFull } from '../../lib/budget/format';
-import { projectKey } from '../../lib/budget/scope';
-import type { Envelope, ProjectDetail, Version } from '../../lib/budget/types';
-
-const VERSIONS: Version[] = ['nep', 'hgab2', 'hgab3', 'api'];
-const FALLBACK_VERSION_LABELS: Record<Version, string> = {
-  nep: 'NEP',
-  hgab2: 'House bill, second reading',
-  hgab3: 'House bill, third reading',
-  api: 'DPWH transparency website listing',
-};
+import { projectKey, type ScopedProject } from '../../lib/budget/scope';
+import {
+  STAGES,
+  STAGE_LABELS,
+  STAGE_NOTES,
+  type Envelope,
+  type ProjectDetail,
+} from '../../lib/budget/types';
 
 export default function BudgetProject() {
   const { dataset = '', id = '' } = useParams();
-  const { client } = useBudgetPortal();
+  const { client, scope } = useBudgetPortal();
   const valid = (DATASET_KEYS as readonly string[]).includes(dataset);
   const [state, setState] = useState<{
     key: string;
@@ -77,6 +76,26 @@ export default function BudgetProject() {
   }
   const current: Async<Envelope<ProjectDetail>> =
     state?.key === key ? state.value : { status: 'loading' };
+  // The section's own row has the Senate and bicam amounts. A project that only
+  // those versions list is not in the House comparison, which answers 404.
+  const notInHouse =
+    current.status === 'error' &&
+    current.error instanceof ApiError &&
+    current.error.status === 404;
+  if (scope.status !== 'ready') {
+    return (
+      <BudgetShell title={BUDGET_TITLE}>
+        <Await state={scope} what="the project">
+          {() => null}
+        </Await>
+      </BudgetShell>
+    );
+  }
+  const row = [
+    ...scope.value.projects,
+    ...scope.value.related.map(r => r.project),
+  ].find(x => x.key === projectKey(dataset, id));
+  if (notInHouse && row) return <ProjectView env={null} row={row} />;
   if (current.status !== 'ready') {
     return (
       <BudgetShell title={BUDGET_TITLE}>
@@ -84,7 +103,7 @@ export default function BudgetProject() {
       </BudgetShell>
     );
   }
-  return <ProjectView env={current.value} />;
+  return <ProjectView env={current.value} row={row} />;
 }
 
 /** Loading, or the error with a retry that refetches this project. */
@@ -116,56 +135,85 @@ function AwaitWithRetry({
   );
 }
 
-function ProjectView({ env }: { env: Envelope<ProjectDetail> }) {
+function ProjectView({
+  env,
+  row,
+}: {
+  /** The House comparison's record; null when it has none. */
+  env: Envelope<ProjectDetail> | null;
+  /** The section's row; undefined for a project it does not list. */
+  row: ScopedProject | undefined;
+}) {
   const { overview, scope, client } = useBudgetPortal();
-  const p = env.data;
-
+  const detail = env?.data;
+  const p = (row ?? detail)!;
   const ov = overview.status === 'ready' ? overview.value.data : null;
   const program = ov?.datasets.find(d => d.key === p.dataset);
-  const versionLabel = (v: Version) =>
-    ov?.record_versions.find(r => r.key === v)?.label ??
-    FALLBACK_VERSION_LABELS[v];
-  const inScope =
-    scope.status === 'ready'
-      ? scope.value.projects.find(x => x.key === projectKey(p.dataset, p.id))
-      : undefined;
-  const versions = VERSIONS.filter(v => v !== 'api' || p.dataset === 'dpwh');
+  const programShort = program?.short ?? p.dataset.toUpperCase();
 
-  const details: [string, string | null][] = [
+  const amounts = STAGES.map(v => ({
+    stage: v,
+    // Without a row of ours, only the NEP and House amounts are known.
+    known: Boolean(row) || v === 'nep' || v === 'house',
+    php: row
+      ? row[`${v}_php` as const]
+      : v === 'nep' || v === 'house'
+        ? (detail?.[`${v}_php` as const] ?? null)
+        : null,
+    pdf: row
+      ? row.pdf[v]
+      : v === 'nep'
+        ? detail?.pdf_url.nep
+        : v === 'house'
+          ? (detail?.pdf_url.hgab3 ?? detail?.pdf_url.hgab2)
+          : undefined,
+  }));
+  const change =
+    row?.bicam_php != null && row.nep_php != null
+      ? row.bicam_php - row.nep_php
+      : null;
+
+  const details: [string, string | null | undefined][] = [
     ['Program', program?.label ?? p.dataset.toUpperCase()],
     ['Program line', p.program],
     ['Sub-line', p.pap],
     ['DPWH office', p.office],
     ['Region', p.region],
-    ['How the two versions were matched', p.labels.match?.label ?? null],
-    ['Between the House readings', p.labels.reading?.label ?? null],
-    ['DPWH transparency website', p.labels.dpwh_site?.label ?? null],
+    ['In the bicam report', row?.bicam_move],
+    ['How the NEP and House bill were matched', detail?.labels.match?.label],
+    ['DPWH transparency website', detail?.labels.dpwh_site?.label],
     [
       'Length',
-      p.length_m != null
-        ? `${Math.round(p.length_m).toLocaleString('en-PH')} m`
+      detail?.length_m != null
+        ? `${Math.round(detail.length_m).toLocaleString('en-PH')} m`
         : null,
     ],
   ];
   const rows = details
-    .filter((row): row is [string, string] => Boolean(row[1]))
+    .filter((d): d is [string, string] => Boolean(d[1]))
     .map(([key, value]) => ({ key, value: value as ReactNode }));
-  if (p.lat != null && p.lon != null) {
+  if (detail?.lat != null && detail.lon != null) {
     rows.push({
       key: 'Coordinates in the document',
       value: (
         <External
-          href={`https://www.openstreetmap.org/?mlat=${p.lat}&mlon=${p.lon}#map=15/${p.lat}/${p.lon}`}
+          href={`https://www.openstreetmap.org/?mlat=${detail.lat}&mlon=${detail.lon}#map=15/${detail.lat}/${detail.lon}`}
         >
-          {p.lat.toFixed(5)}, {p.lon.toFixed(5)} on the map
+          {detail.lat.toFixed(5)}, {detail.lon.toFixed(5)} on the map
         </External>
       ),
     });
   }
+  const related =
+    scope.status === 'ready'
+      ? scope.value.related.find(r => r.project.key === row?.key)
+      : undefined;
   rows.push({
     key: 'Why it is listed here',
-    value: inScope ? (
-      <ReasonTags reasons={inScope.reasons} />
+    value: related ? (
+      `${related.reason} It is not counted in the City’s totals.`
+    ) : row ? (
+      <ReasonTags reasons={row.reasons} />
     ) : (
       <span className="text-ink-secondary">
         It is not among this section’s projects; it is shown because you
@@ -173,36 +221,24 @@ function ProjectView({ env }: { env: Envelope<ProjectDetail> }) {
       </span>
     ),
   });
+  const flags = detail?.labels.flags ?? [];
 
   return (
     <>
       <SEO
         title={p.title}
-        description={`${p.status_label}. FY 2027 ${program?.short ?? p.dataset.toUpperCase()} project in the NEP and the House bill, with the source page of each figure.`}
+        description={`FY 2027 ${programShort} project in the NEP, the House bill, the Senate version and the bicam report, with the source page of each amount.`}
         type="article"
       />
       <BudgetShell
         eyebrow={
           <>
-            {program?.short ?? p.dataset.toUpperCase()} · FY 2027
+            {programShort} · FY 2027
             {p.office && <> · {p.office}</>}
           </>
         }
         title={p.title}
-        lede={
-          <span className="flex flex-col gap-2.5">
-            <StatusChip
-              group={p.bridge_group}
-              label={p.status_label}
-              held={p.held}
-            />
-            {p.labels.status.help && (
-              <span className="type-body text-ink-secondary">
-                {p.labels.status.help}
-              </span>
-            )}
-          </span>
-        }
+        lede={row && <StatusChip group={row.group} held={row.held} />}
       >
         <div className="grid grid-cols-1 gap-[40px] lg:grid-cols-3">
           <section aria-labelledby="amounts-h" className="lg:col-span-2">
@@ -211,27 +247,30 @@ function ProjectView({ env }: { env: Envelope<ProjectDetail> }) {
             </Heading>
             <table className="type-body mb-[20px] w-full">
               <tbody>
-                {versions.map(v => {
-                  const amount = p[`${v}_php` as const];
-                  const pdf = p.pdf_url[v];
-                  const page = v === 'api' ? null : p[`${v}_page` as const];
+                {amounts.map(({ stage, known, php, pdf }) => {
+                  const page = pdf?.match(/#page=(\d+)/)?.[1];
                   return (
-                    <tr key={v} className="border-b border-rule">
+                    <tr key={stage} className="border-b border-rule">
                       <th
                         scope="row"
                         className="py-2.5 pr-5 text-left font-bold"
                       >
-                        {versionLabel(v)}
+                        {STAGE_LABELS[stage]}
+                        <span className="type-small block font-normal text-ink-secondary">
+                          {STAGE_NOTES[stage]}
+                        </span>
                       </th>
                       <td className="py-2.5 pr-5 text-right tabular-nums">
-                        {amount == null ? (
-                          <span className="text-ink-secondary">not listed</span>
+                        {php == null ? (
+                          <span className="text-ink-secondary">
+                            {known ? 'not listed' : 'not loaded here'}
+                          </span>
                         ) : (
-                          phpFull(amount)
+                          phpFull(php)
                         )}
                       </td>
                       <td className="py-2.5 text-right">
-                        {pdf ? (
+                        {pdf && php != null ? (
                           <External href={pdf}>
                             {page ? `Page ${page}` : 'Open the document'}
                           </External>
@@ -242,30 +281,32 @@ function ProjectView({ env }: { env: Envelope<ProjectDetail> }) {
                     </tr>
                   );
                 })}
-                <tr className="border-b-2 border-ink">
-                  <th scope="row" className="py-2.5 pr-5 text-left font-bold">
-                    Change, House bill against the NEP
-                  </th>
-                  <td className="py-2.5 pr-5 text-right font-bold tabular-nums">
-                    {phpDelta(p.delta_php)}
-                  </td>
-                  <td />
-                </tr>
+                {row && (
+                  <tr className="border-b-2 border-ink">
+                    <th scope="row" className="py-2.5 pr-5 text-left font-bold">
+                      Change, bicam report against the NEP
+                    </th>
+                    <td className="py-2.5 pr-5 text-right font-bold tabular-nums">
+                      {phpDelta(change)}
+                    </td>
+                    <td />
+                  </tr>
+                )}
               </tbody>
             </table>
             <Text size="sm" className="text-ink-secondary">
-              The NEP and the House bill are two versions of one budget, so the
-              amounts are compared, never added. Open the page to check the
-              figure against the document itself.
+              These are versions of one budget, so the amounts are compared,
+              never added. {BILL_STAGE} Open the page to check a figure against
+              the document itself.
             </Text>
 
-            {p.labels.flags.length > 0 && (
+            {flags.length > 0 && (
               <>
                 <Heading level={3} size="m" className="mt-[30px]">
                   Notes on this line
                 </Heading>
                 <ul className="type-body list-disc space-y-2 pl-5">
-                  {p.labels.flags.map(f => (
+                  {flags.map(f => (
                     <li key={f.code}>
                       {f.label}
                       {f.help && (
@@ -291,14 +332,18 @@ function ProjectView({ env }: { env: Envelope<ProjectDetail> }) {
             <ul className="type-small mt-[20px] space-y-2">
               <li>
                 <External href={p.url}>
-                  This project on budget.bettergov.ph
+                  {env
+                    ? 'This project on budget.bettergov.ph'
+                    : 'The bicam project list on budget.bettergov.ph'}
                 </External>
               </li>
-              <li>
-                <External href={client.href(p.api_url)}>
-                  The API record (JSON)
-                </External>
-              </li>
+              {detail && (
+                <li>
+                  <External href={client.href(detail.api_url)}>
+                    The House comparison record (JSON)
+                  </External>
+                </li>
+              )}
             </ul>
           </aside>
         </div>
@@ -310,7 +355,15 @@ function ProjectView({ env }: { env: Envelope<ProjectDetail> }) {
           <SummaryList rows={rows} />
         </section>
 
-        <Disclaimers items={env.disclaimers} notice={env.meta.notice} />
+        <Disclaimers
+          items={env?.disclaimers ?? []}
+          notice={[
+            scope.status === 'ready'
+              ? scope.value.bicamMeta?.notice
+              : undefined,
+            env?.meta.notice,
+          ]}
+        />
       </BudgetShell>
     </>
   );
