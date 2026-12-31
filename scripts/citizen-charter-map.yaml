@@ -14,6 +14,14 @@
 # Each source lists its PDF, its office page, and one target per section
 # heading. `profile` sections (mandate, vision, contact, etc.) go on the
 # office page.
+#
+# Last checked: 2026-12-30, against the 32 PDFs the city page marks "Updated
+# December 27, 2026". No wording differences were found in the 30 that match a
+# source below, so those keep the older /storage/PDF links, which still open.
+# City Health Office and Information Technology Office were new. The city page
+# no longer lists sta-rosa-community-hospital or
+# directory-of-officials-and-offices. The new /media/oll links are signed and
+# may expire, so pages cite https://lapulapucitygov.ph/citizen-charter instead.
 
 sources:
   city-accountant-s-office:
@@ -113,6 +121,25 @@ sources:
       'H. Releasing of Supplies (On-Stock)': government/departments/city-general-services-office
       'I. Minor Carpentry Repair / Repainting': government/departments/city-general-services-office
       'J. Provision of Audio System': government/departments/city-general-services-office
+
+  city-health-office:
+    pdf: https://lapulapucitygov.ph/media/oll?u=aHR0cDovLzE5Mi4xNjguNy4xNTg6OTAwMC9vbmVsYXB1bGFwdS1maWxlcy9jaXRpemVuc0NoYXJ0ZXIvSTFEYUhEWkQ2QWhIYkFMZ2dTQ0lGNWh1bGR0MS8xNzkwNjA0MTkzMzk0LnBkZg&s=92e45f2057110df47d477f64617b65f5
+    office: government/departments/city-health-office
+    sections:
+      'Issuance of Health Card': services/health-services/apply-for-a-health-card-for-work-or-study
+      'Issuance of Sanitary Permit': services/health-services/secure-a-sanitary-permit-for-your-business
+      'PhilHealth YAKAP (Yaman ng Kalusugan Program)': services/health-services/register-for-philhealth-yakap
+      'Medical Consultation Services': services/health-services/get-free-check-ups-and-consultations
+      'Dental Services': services/health-services/receive-dental-care-and-treatment
+      'National Immunization Program': services/health-services/vaccinate-your-child-for-free
+      'Maternal Care Services': services/health-services/access-prenatal-check-ups-and-supplements
+      'Dispensing of Medicines': services/health-services/claim-free-medicines-with-a-prescription
+      'Animal Bite Management': services/health-services/get-rabies-vaccination-after-an-animal-bite
+      'National Tuberculosis Program': services/health-services/receive-free-tb-testing-and-treatment
+      'Family Planning Program': services/health-services/get-counseling-and-services-for-family-planning
+      'Social Hygiene Clinic Services': services/health-services/get-a-hygiene-check-up-at-the-social-hygiene-clinic
+      'Issuance of Death Certificates and Burial, Transfer and Exhumation Permits': services/health-services/get-a-burial-transfer-or-exhumation-permit
+      'Issuance of Persons with Disability Certificate (New and Renewal)': services/health-services/get-a-pwd-certificate-from-the-city-health-office
 
   city-mayor-s-office:
     pdf: https://lapulapucitygov.ph/storage/PDF/5ZkTzHYPtcc2bopZe3S7ejGsSX5k79MhHU3wcjXI.pdf
@@ -214,6 +241,23 @@ sources:
       'ABC President': profile
       'SK Federation President': profile
       'City Councilors': profile
+
+  information-technology-office:
+    pdf: https://lapulapucitygov.ph/media/oll?u=aHR0cDovLzE5Mi4xNjguNy4xNTg6OTAwMC9vbmVsYXB1bGFwdS1maWxlcy9jaXRpemVuc0NoYXJ0ZXIvSTFEYUhEWkQ2QWhIYkFMZ2dTQ0lGNWh1bGR0MS8xNzkwNjA0MTk1NDA0LnBkZg&s=801b97163ed481d115d3e72bae884c55
+    office: government/departments/information-technology-office
+    sections:
+      'Mandate, Vision, Mission, Service Pledge': profile
+      'Receiving and Routing of Electronic Communications (Emails)': government/departments/information-technology-office
+      'Social Media Inquiry Response (Facebook)': government/departments/information-technology-office
+      'ICT Training And Capacity Building': government/departments/information-technology-office
+      'Free Public Computer Access, Internet Usage and Printing': services/education/use-free-computers-and-printing-at-the-city-elibrary
+      'Led Wall Operations': government/departments/information-technology-office
+      'Technical Support Services': government/departments/information-technology-office
+      'Website and Digital Platform Management': government/departments/information-technology-office
+      'Audio-Visual Presentations (AVP) Support': government/departments/information-technology-office
+      'Livestream Services': government/departments/information-technology-office
+      'Employee ID Production': government/departments/information-technology-office
+      'Feedbacks and Complaints Mechanism': government/departments/information-technology-office
 
   lapu-lapu-city-college:
     pdf: https://lapulapucitygov.ph/storage/PDF/rZ03Zyzinv8NA5CcrwGMIAsgl5fNHgG4pzOb9avJ.pdf

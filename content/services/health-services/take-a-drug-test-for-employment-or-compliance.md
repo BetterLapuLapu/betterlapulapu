@@ -2,6 +2,8 @@
 
 The City Health Office offers drug testing services for individuals who need results for employment, work requirements, or other compliance purposes.
 
+> **Check before you go.** This service is not in the City Health Office's 2026 Citizen's Charter, so it may have changed or stopped. The details below are from earlier information. Confirm them with the City Health Office.
+
 ---
 
 ## What You Need to Know
@@ -49,10 +51,7 @@ The City Health Office offers drug testing services for individuals who need res
 
 - **Office**: City Health Office – Drug Testing Center
 - **Address**: Lapu-Lapu City Hall Compound, Lapu-Lapu City
-- **Phone**: [To be provided]
-- **Email**: [To be provided]
 - **Hours**: Monday–Friday, 8:00 AM – 5:00 PM (except holidays)
-- **Facebook**: [Official page if available]
 
 ---
 

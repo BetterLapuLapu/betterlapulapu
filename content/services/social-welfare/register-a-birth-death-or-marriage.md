@@ -76,7 +76,7 @@ The charter does not state the deadline for on-time registration. It does say th
 
 **Death**
 
-- [ ] Certificate of Death, filled in by the funeral home or hospital and signed by the doctor who attended the deceased and by the City Health Office (CHO) officer
+- [ ] Certificate of Death, filled in by the funeral home or hospital and signed by the doctor who attended the deceased and by the City Health Office (CHO) officer; see [Get a burial, transfer or exhumation permit](/services/health-services/get-a-burial-transfer-or-exhumation-permit)
 - [ ] The informant's certification, filled in and signed by the relative(s) of the deceased
 
 ### Documents Needed: Late Registration of a Birth

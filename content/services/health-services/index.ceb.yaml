@@ -52,19 +52,19 @@ pages:
 
   - slug: 'apply-for-a-health-card-for-work-or-study'
     name: 'Pag-apply og Health Card para sa trabaho o pag-eskwela'
-    description: 'Para sa mga job applicant, estudyante, OJT, massage therapist, ug CSW. Kinahanglan ang lab results, chest X-ray, ug drug test. Bayad: Php 155–515 depende sa klase. Bukas Lunes–Biyernes, 8:00am–5:00pm (gawas sa holiday).'
+    description: 'Para sa mga job applicant, food handler, estudyante, OJT, entertainer, spa worker ug CSW. Kinahanglan ang lab results ug chest X-ray. ₱155, o ₱515 uban ang hepatitis A test. Lunes–Biyernes, 8:00am–5:00pm (gawas sa holiday).'
 
   - slug: 'secure-a-sanitary-permit-for-your-business'
     name: 'Pagkuha og Sanitary Permit para sa inyong negosyo'
-    description: 'Para sa tanang negosyo sa Lapu-Lapu City. Kinahanglan ang health card sa mga empleyado, water test (para sa negosyo sa pagkaon), inspection report, ug resibo sa sanitary fee (Php 100–300). Bukas Lunes–Biyernes, 8:00am–5:00pm.'
+    description: 'Para sa tanang negosyo sa Lapu-Lapu City. Makakuha mo og temporaryong permit inig-renew sa business permit, unya ang pirmadong permit human sa inspeksyon. Mga 2–3 ka oras kung kompleto, hangtod 14 ka adlaw kung dili. Lunes–Biyernes, 8:00am–5:00pm.'
 
   - slug: 'get-free-check-ups-and-consultations'
     name: 'Pagkuha og libreng check-up ug konsulta'
-    description: 'Libreng konsulta sa mga health center. Kinahanglan ang treatment record o referral. Bukas Lunes–Biyernes, 8:00am–5:00pm (gawas sa holiday).'
+    description: 'Libreng konsulta para sa mga residente sa mga health center, mga 35 ka minuto. Ang mga bag-o hatagan og treatment record didto. Lunes–Biyernes, 8:00am–5:00pm (gawas sa holiday).'
 
   - slug: 'receive-dental-care-and-treatment'
     name: 'Pagdawat og pag-atiman ug pagtambal sa ngipon'
-    description: 'Para sa mga residente ug day care center. Apil ang paglimpyo, pasta, pagbunot, fluoride, ug libreng toothbrush/toothpaste. Bayad: Php 100–200 matag ngipon, ang uban libre. Bukas Lunes–Biyernes, 8:00am–5:00pm.'
+    description: 'Libreng dental check-up, pagtambal ug fluoride para sa mga residente. Kinahanglan personal nga moadto. Lunes–Biyernes, 8:00am–5:00pm (gawas sa holiday ug iskedyul sa Libreng Serbisyo).'
 
   - slug: 'vaccinate-your-child-for-free'
     name: 'Pabakunahi ang inyong anak nga libre'
@@ -72,7 +72,7 @@ pages:
 
   - slug: 'access-prenatal-check-ups-and-supplements'
     name: 'Pagkuha og prenatal check-up ug supplement'
-    description: 'Para sa mga mabdos. Kinahanglan ang Mother and Child Booklet ug HBMR. Libreng check-up ug supplement (Tetanus Toxoid, Ferrous Sulfate, Multivitamins, Calcium). Bukas Martes, 8:00am–1:00pm (gawas sa holiday).'
+    description: 'Libreng check-up, bakuna ug supplement para sa mga mabdos ug nagpasuso nga inahan. Kinahanglan ang Mother and Child Booklet. Martes, 8:00am–1:00pm (gawas sa holiday).'
 
   - slug: 'claim-free-medicines-with-a-prescription'
     name: 'Kuhaa ang libreng tambal gamit ang reseta'
@@ -80,7 +80,7 @@ pages:
 
   - slug: 'get-rabies-vaccination-after-an-animal-bite'
     name: 'Pagpabakuna batok sa rabies human makagat sa hayop'
-    description: 'Para sa mga residente nga napaakan sa iro, iring, o kabog. Kinahanglan ang pamatuod sa pagkapaak ug residency certificate. Libreng bakuna batok sa rabies. Bukas Lunes, Martes, Huwebes, Biyernes – 8:00am–5:00pm (gawas sa holiday).'
+    description: 'Para sa bisan kinsa nga napaakan o nakalmotan sa iro o iring. Dawaton ang walk-in. Libre sa mga residente; ang dili residente mobayad sa bakuna. Lunes–Biyernes, 8:00am–5:00pm; Sabado, 8:00am–3:00pm (gawas sa holiday).'
 
   - slug: 'take-a-drug-test-for-employment-or-compliance'
     name: 'Pagpa-drug test para sa trabaho o compliance'
@@ -88,11 +88,11 @@ pages:
 
   - slug: 'receive-free-tb-testing-and-treatment'
     name: 'Pagdawat og libreng TB test ug pagtambal'
-    description: 'Para sa mga pasyente nga adunay sintomas sa TB, adunay nakit-an sa chest X-ray, o gi-refer. Kinahanglan ang chest X-ray ug referral. Libre ang test ug tambal. Anaa Lunes–Biyernes, 8:00am–5:00pm sa CHO, 8:00am–4:00pm sa mga health center (gawas sa holiday).'
+    description: 'Libreng test, tambal ug follow-up para sa mga adunay sintomas sa TB, nakit-an sa chest X-ray o gi-refer. Dad-a ang bag-ong resulta sa chest X-ray. Lunes–Biyernes, 8:00am–5:00pm (gawas sa holiday).'
 
   - slug: 'get-counseling-and-services-for-family-planning'
     name: 'Pagkuha og counseling ug serbisyo sa family planning'
-    description: 'Para sa mga kliyente nga nangita og serbisyo sa family planning. Kinahanglan nga personal nga moadto para sa counseling. Libre. Bukas Lunes–Biyernes, 8:00am–4:00pm, Sabado 8:00am–1:00pm (gawas sa holiday).'
+    description: 'Libreng counseling para sa mga indibidwal ug magtiayon sa mga health center, mga 25 ka minuto. Walay dokumento nga kinahanglan. Lunes–Biyernes, 8:00am–4:00pm; Sabado, 8:00am–1:00pm (gawas sa holiday).'
 
   - slug: 'take-a-covid-19-test-if-you-have-symptoms'
     name: 'Pagpa-COVID-19 test kung adunay sintomas'
@@ -100,4 +100,16 @@ pages:
 
   - slug: 'get-a-hygiene-check-up-at-the-social-hygiene-clinic'
     name: 'Pagpa-hygiene check-up sa Social Hygiene Clinic'
-    description: 'Para sa mga CSW ug mga pasyente nga gi-refer. Kinahanglan ang health card, resibo sa hygiene fee, lab results, ug referral. Bayad: Health Card Php 20, CBC Php 60, Stool Php 25, Urinalysis Php 30, HBsAg Php 80, HIV Php 90, Hygiene Fee Php 20. Bukas Lunes–Biyernes, 8:00am–2:30pm (gawas sa holiday).'
+    description: 'Para sa mga CSW, gi-refer nga pasyente ug walk-in. Kinahanglan ang Health Card, lab results ug resibo sa hygiene fee. Ang resulta sa samang adlaw, 4:00pm. Lunes–Biyernes, 8:00am–5:00pm (gawas sa holiday).'
+
+  - slug: 'register-for-philhealth-yakap'
+    name: 'Pagparehistro sa libreng primary care sa PhilHealth YAKAP'
+    description: 'Libreng check-up, test ug tambal para sa mga miyembro ug dependent sa PhilHealth nga wala pa marehistro sa laing YAKAP clinic. Dad-a ang PhilHealth number, valid ID ug smartphone nga adunay eGovPH. Lunes–Biyernes, 8:00am–5:00pm.'
+
+  - slug: 'get-a-pwd-certificate-from-the-city-health-office'
+    name: 'Pagkuha og PWD certificate sa City Health Office'
+    description: 'Libreng sertipiko, bag-o o renewal, para sa mga person with disability. Dad-a ang medical certificate ug pamatuod sa pagpuyo. Mga 23 ka minuto. Lunes–Biyernes, 8:00am–5:00pm (gawas sa holiday).'
+
+  - slug: 'get-a-burial-transfer-or-exhumation-permit'
+    name: 'Pagkuha og permit sa paglubong, pagbalhin o pagkubkob sa patay'
+    description: 'Ipa-review ang death certificate ug pagkuha og burial (₱20), transfer (₱150–₱300) o exhumation (₱50) permit sa City Health Office. Lunes–Biyernes, 8:00am–5:00pm (gawas sa holiday).'

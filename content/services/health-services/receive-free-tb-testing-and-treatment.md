@@ -1,79 +1,125 @@
 # Receive free TB testing and treatment — Lapu-Lapu City
 
-The City Health Office provides free testing and treatment for tuberculosis (TB). Services include consultation, diagnostic tests, and medicines for patients with suspected or confirmed TB.
+If you have had a cough for two weeks or more, weight loss, night sweats or afternoon fever, you can get tested for tuberculosis (TB) for free. If you test positive, treatment and medicines are free too.
 
 ---
 
 ## What You Need to Know
 
-| Information                                                           | Details                                                                                                               |
-| --------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| **Where**                                                             | City Health Office and Health Centers in Lapu-Lapu City                                                               |
-| **When**                                                              | City Health Office: Monday to Friday, 8:00 AM – 5:00 PM                                                               |
-| Health Centers: Monday to Friday, 8:00 AM – 4:00 PM (except holidays) |                                                                                                                       |
-| **Requirements**                                                      | Bring your recent chest X-ray result with film and referral from a private doctor (if applicable)                     |
-| **Cost**                                                              | Free (consultation, sputum microscopy/analysis, tuberculin skin test, rapid molecular diagnostic test, and medicines) |
-| **Processing Time**                                                   | 20–30 minutes for consultation and specimen collection; additional time for laboratory testing                        |
+| Information         | Details                                                                                                                 |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| **Where**           | Lapu-Lapu City Integrated Delivery of TB Services (IDOTS), City Health Office; later treatment is at your health center |
+| **When**            | Monday to Friday, 8:00 AM – 5:00 PM (except holidays)                                                                   |
+| **Requirements**    | Recent chest X-ray result, and a referral if you have one                                                               |
+| **Cost**            | Free. Chest X-rays are done elsewhere.                                                                                  |
+| **Processing Time** | About 45 minutes; GeneXpert test results take 1–2 days                                                                  |
 
 ---
 
 ## How to Apply
 
-1. **Submit your chest X-ray result**
-   - Bring your recent chest X-ray result with film. A health worker will interview you and conduct a physical exam.
+### Step 1: Register for a consultation
 
-2. **Provide sputum specimens**
-   - You will be asked to submit two sputum samples for laboratory testing.
+- Bring your chest X-ray result and any referral. Staff interview you (about 3 minutes).
 
-3. **Wait for test results**
-   - Tests may include sputum microscopy, analysis, or Genexpert machine testing. Results are typically available within the same day.
+### Step 2: Give a sputum sample
 
-4. **Enroll in the TB program if positive**
-   - If positive, you will be enrolled in the National Tuberculosis Program and given free medicines. If negative, you may be referred for further evaluation.
+- Your sample is tested by microscope or by a molecular (GeneXpert) test. Results take 1–2 days.
+- Leave a phone number. Staff call you if your result is positive.
+
+### Step 3: Claim your results
+
+- If your result is negative, you can pick it up once it is ready.
+
+### Step 4: Start treatment if you are positive
+
+- You are enrolled in the TB program, examined by a doctor, and given your first medicines and counseling.
+- You are also offered counseling and testing for HIV.
+
+### Step 5: Continue at your health center
+
+- Get the rest of your medicines and your follow-up checks there.
 
 ---
 
 ## Requirements
 
-### Documents You Need to Bring
+### Documents Needed
 
-- [ ] Recent chest X-ray result with film
-- [ ] Referral from private doctor (if applicable)
+- [ ] Recent chest X-ray result - accredited radiology clinic
+- [ ] Referral, if you have one - private doctor or health facility
 
-### Who Can Apply
+### Eligibility
 
-- Symptomatic TB patients
-- Patients with positive chest X-ray findings
-- Clients referred from private doctors
+- People with TB symptoms: cough for 2 weeks or more, weight loss, night sweats, afternoon fever
+- People with chest X-ray findings, or referred by a doctor
+- People whose TB came back or who need treatment again
+- Close contacts of people with confirmed TB
+- People with TB outside the lungs
+- People living with HIV, people with diabetes, and persons deprived of liberty
+
+---
+
+## Official Citizen's Charter
+
+### National Tuberculosis Program
+
+|                          |                                                                                                                                                                                                                                                                                                                                                                |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Who May Avail**        | TB symptomatic patients (cough for 2 weeks and more, weight loss, night sweat and afternoon fever), those with chest X-ray findings, or referrals from physicians, Retreatment/Relapse TB Cases, Contacts of Bacteriologically- Confirmed TB Cases, Extra-Pulmonary TB Cases, Person Living with HIV, Diabetic Patients, and PDL (Persons Deprived of Liberty) |
+| **Office/Division**      | Lapu-Lapu City Integrated Delivery of TB Services (IDOTS)                                                                                                                                                                                                                                                                                                      |
+| **Classification**       | Simple                                                                                                                                                                                                                                                                                                                                                         |
+| **Type of Transaction**  | Government to Clients                                                                                                                                                                                                                                                                                                                                          |
+| **Service Availability** | Monday–Friday, 8:00 AM – 5:00 PM (except holidays)                                                                                                                                                                                                                                                                                                             |
+
+#### Checklist of Requirements
+
+| Requirements              | Where to Secure                      |
+| ------------------------- | ------------------------------------ |
+| Recent chest X-ray result | Accredited Radiology Clinic          |
+| Referral (if applicable)  | Private Physician or Health Facility |
+
+#### Process of Availing the Service
+
+| Client Steps                                                         | Agency Actions                                                                                                                                   | Fees | Processing Time                                                                                                                          | Person Responsible                 |
+| -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ---- | ---------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- |
+| Register for consultation; present Chest X-ray results and referrals | Interview patient and conduct initial assessment                                                                                                 | None | 3 minutes                                                                                                                                | IDOTS TB Staff                     |
+| Diagnostic Testing: Submit sputum specimen                           | Receive and process specimen for microscopy or molecular testing                                                                                 | None | 10 minutes<br>*Releasing of the GENExpert Results is 1-2 days (Clients with Positive Results will be called via contact Number provided) | IDOTS Staff                        |
+| Claiming of GENExpert Results                                        | For clients with negative results: result will be released once retrieved.<br>For clients with positive results: proceed to treatment initiation | None | 2 minutes                                                                                                                                | Medical Technologist / IDOTS Staff |
+| Treatment Initiation                                                 | Enroll patient in TB treatment program                                                                                                           | None | 5 minutes                                                                                                                                | TB Program Nurse/ IDOTS Staff      |
+|                                                                      | Examined by a physician based on test results provided                                                                                           | None | 15 minutes                                                                                                                               | Physicians                         |
+|                                                                      | Provide initial anti-tb drugs and counselling                                                                                                    | None | 10 minutes                                                                                                                               | TB Program Nurse/ IDOTS Staff      |
+|                                                                      | Perform PICT (Provider Initiated Counselling: Testing: on HIV                                                                                    | None | 5 minutes                                                                                                                                | Trained PICT                       |
+| Visit health center for continuity of care                           | Provide the succeeding treatment course for NTP clients and monitoring of NTP Clients                                                            | None | -                                                                                                                                        | Health Center Staff                |
+| **Total:**                                                           |                                                                                                                                                  |      | **45 minutes**                                                                                                                           |                                    |
+
+*for TB Patients - Medical Certificates can be requested after successfully completing the NTP Treatment course
+
+_Source: Lapu-Lapu City Citizen's Charter — [City Health Office](https://lapulapucitygov.ph/citizen-charter) (choose City Health Office on the city's charter page). Staff names and fees may have changed since publication; confirm with the office._
 
 ---
 
 ## Contact Information
 
-- **Office**: City Health Office – National Tuberculosis Program
+- **Office**: City Health Office – Lapu-Lapu City Integrated Delivery of TB Services (IDOTS)
 - **Address**: Lapu-Lapu City Hall Compound, Lapu-Lapu City
-- **Phone**: [To be provided]
-- **Email**: [To be provided]
-- **Hours**: Monday–Friday, 8:00 AM – 5:00 PM (CHO) / 8:00 AM – 4:00 PM (Health Centers, except holidays)
-- **Facebook**: [Official page if available]
+- **Hours**: Monday to Friday, 8:00 AM – 5:00 PM (except holidays)
 
 ---
 
 ## Frequently Asked Questions
 
-**Q: How much does TB testing and treatment cost?**
-A: All TB tests, medicines, and consultations are free.
+**Q: How much does it cost?**
+A: Nothing. TB tests, medicines and consultations at IDOTS are free. The charter asks you to bring a chest X-ray result from an accredited radiology clinic.
 
-**Q: What if my test result is negative?**
-A: You may be referred to the TB Diagnostic Committee for further evaluation.
-
-**Q: How long does treatment take?**
-A: TB treatment usually lasts 6 months or longer. Health staff will guide you through the treatment plan.
+**Q: Can I get a medical certificate?**
+A: Yes, after you successfully complete your TB treatment.
 
 ---
 
 ## Related Services
 
-- [Get free check-ups and consultations](/get-free-check-ups-and-consultations)
-- [Claim free medicines with a prescription](/claim-free-medicines-with-a-prescription)
-- [Access prenatal check-ups and supplements](/access-prenatal-check-ups-and-supplements)
+- [Get free check-ups and consultations](/services/health-services/get-free-check-ups-and-consultations)
+- [Claim free medicines with a prescription](/services/health-services/claim-free-medicines-with-a-prescription)
+- [Register for free primary care with PhilHealth YAKAP](/services/health-services/register-for-philhealth-yakap)
+- [City Health Office](/government/departments/city-health-office)

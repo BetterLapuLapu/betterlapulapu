@@ -124,3 +124,13 @@ pages:
     slug: 'sangguniang-panlungsod-secretariat'
     group: 'executive-legislative'
     description: 'Certified true copies of approved ordinances and resolutions, replies to letters of inquiry, and certification of notices posted on the council bulletin board.'
+
+  - name: 'City Health Office (CHO)'
+    slug: 'city-health-office'
+    group: 'city-offices'
+    description: 'Free check-ups, medicines, vaccines, dental and TB care, animal bite treatment, Health Cards, Sanitary Permits and burial permits. Open Monday to Friday, 8:00 AM to 5:00 PM.'
+
+  - name: 'Information Technology Office (ITO)'
+    slug: 'information-technology-office'
+    group: 'city-offices'
+    description: 'Runs the free City eLibrary, answers emails and Facebook messages to the city, and operates the Hoops Dome LED wall. 3rd Floor, Tourism Building, City Hall, Pusok; tel. (032) 343-6407.'
